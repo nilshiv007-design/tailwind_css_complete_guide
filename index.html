@@ -1,0 +1,1835 @@
+
+<style>
+:root{--accent:#06B6D4;--accent2:#0891B2;--dark:#0F172A;--surface:#F8FAFC;--card:#fff;--border:#E2E8F0;--text:#1E293B;--muted:#64748B;--code-bg:#0F172A;--code-text:#E2E8F0;--success:#10B981;--warn:#F59E0B;--danger:#EF4444;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Fira Sans',system-ui,sans-serif;background:var(--surface);color:var(--text);font-size:15px;line-height:1.7;}
+h1{font-size:28px;font-weight:700;color:var(--dark);}
+h2{font-size:20px;font-weight:600;color:var(--dark);margin:1.5rem 0 .75rem;}
+h3{font-size:16px;font-weight:600;color:var(--dark);margin:1.2rem 0 .5rem;}
+h4{font-size:14px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:.8rem 0 .3rem;}
+p{margin:.5rem 0;color:var(--text);}
+.app{display:flex;height:100%;min-height:600px;}
+.sidebar{width:220px;min-width:220px;background:var(--dark);overflow-y:auto;padding:1rem 0;}
+.sidebar-title{color:#94A3B8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1rem;margin-top:.75rem;}
+.nav-item{display:block;padding:.4rem 1rem;font-size:13px;color:#94A3B8;cursor:pointer;border-left:2px solid transparent;transition:all .15s;}
+.nav-item:hover,.nav-item.active{color:var(--accent);border-left-color:var(--accent);background:rgba(6,182,212,.08);}
+.content{flex:1;overflow-y:auto;padding:1.5rem 2rem;}
+.section{display:none;}
+.section.active{display:block;}
+pre{background:var(--code-bg);color:var(--code-text);padding:1rem;border-radius:8px;overflow-x:auto;font-size:13px;font-family:'Fira Mono',monospace;margin:.75rem 0;line-height:1.6;}
+code{background:rgba(6,182,212,.12);color:var(--accent2);padding:2px 6px;border-radius:4px;font-size:13px;font-family:'Fira Mono',monospace;}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px;letter-spacing:.03em;}
+.badge-beginner{background:#D1FAE5;color:#065F46;}
+.badge-intermediate{background:#FEF3C7;color:#92400E;}
+.badge-advanced{background:#FCE7F3;color:#9D174D;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin:.75rem 0;}
+.tip{background:#EFF6FF;border-left:3px solid #3B82F6;padding:.75rem 1rem;border-radius:0 8px 8px 0;margin:.75rem 0;font-size:14px;}
+.tip strong{color:#1D4ED8;}
+.warn-box{background:#FFFBEB;border-left:3px solid var(--warn);padding:.75rem 1rem;border-radius:0 8px 8px 0;margin:.75rem 0;font-size:14px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.75rem 0;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;margin:.75rem 0;}
+.demo-box{border-radius:8px;overflow:hidden;border:1px solid var(--border);margin:.75rem 0;}
+.demo-label{background:#F1F5F9;padding:.4rem .75rem;font-size:12px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--border);}
+.demo-content{padding:1rem;}
+.interview-q{border-left:3px solid var(--accent);padding:.6rem 1rem;margin:.5rem 0;background:#F0FDFE;border-radius:0 8px 8px 0;}
+.interview-q strong{color:var(--accent2);font-size:14px;}
+.interview-q p{font-size:13px;color:var(--text);margin:.3rem 0 0;}
+.cheat-row{display:flex;justify-content:space-between;align-items:center;padding:.4rem .5rem;border-bottom:1px solid var(--border);font-size:13px;}
+.cheat-row:last-child{border-bottom:none;}
+.cheat-class{font-family:'Fira Mono',monospace;color:var(--accent2);font-size:12px;}
+.cheat-desc{color:var(--muted);font-size:12px;}
+.tab-bar{display:flex;gap:2px;margin:.75rem 0;border-bottom:2px solid var(--border);}
+.tab{padding:.4rem .9rem;font-size:13px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px;transition:.15s;}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600;}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+.comp-demo{background:#F8FAFC;padding:1.5rem;border-radius:8px;border:1px solid var(--border);margin:.75rem 0;}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:.45rem .9rem;border-radius:7px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:.15s;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-secondary{background:#F1F5F9;color:var(--text);border:1px solid var(--border);}
+.btn:hover{opacity:.9;transform:translateY(-1px);}
+.flex-demo{display:flex;gap:.5rem;flex-wrap:wrap;margin:.3rem 0;}
+.flex-box{background:var(--accent);color:#fff;padding:.3rem .6rem;border-radius:5px;font-size:12px;font-weight:600;}
+.grid-demo{display:grid;gap:.5rem;margin:.3rem 0;}
+.grid-cell{background:var(--accent);color:#fff;padding:.4rem;border-radius:5px;font-size:12px;font-weight:600;text-align:center;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:.75rem 0;}
+th{background:#F1F5F9;padding:.5rem .75rem;text-align:left;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+td{padding:.45rem .75rem;border-bottom:1px solid var(--border);}
+td code{font-size:11px;}
+.section-header{margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:2px solid var(--border);}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:.75rem 0;}
+.proj-header{background:var(--dark);color:#fff;padding:1rem 1.25rem;}
+.proj-body{padding:1.25rem;}
+.tag{display:inline-block;background:#EFF6FF;color:#2563EB;font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;margin:2px;}
+</style>
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Tailwind CSS Complete Learning Guide — Beginner to Advanced</h2>
+<div class="app">
+<div class="sidebar">
+  <div style="padding:1rem;border-bottom:1px solid rgba(255,255,255,.1)">
+    <div style="font-size:14px;font-weight:700;color:#fff;">Tailwind CSS</div>
+    <div style="font-size:11px;color:#64748B;">Complete Learning Guide</div>
+  </div>
+  <div class="sidebar-title">Beginner</div>
+  <div class="nav-item active" onclick="show('s1',this)">1. Introduction</div>
+  <div class="nav-item" onclick="show('s2',this)">2. Basic Utilities</div>
+  <div class="nav-item" onclick="show('s3',this)">3. Flexbox</div>
+  <div class="nav-item" onclick="show('s4',this)">4. Grid</div>
+  <div class="sidebar-title">Intermediate</div>
+  <div class="nav-item" onclick="show('s5',this)">5. Positioning</div>
+  <div class="nav-item" onclick="show('s6',this)">6. Responsive Design</div>
+  <div class="nav-item" onclick="show('s7',this)">7. Typography</div>
+  <div class="nav-item" onclick="show('s8',this)">8. Hover & States</div>
+  <div class="sidebar-title">Advanced</div>
+  <div class="nav-item" onclick="show('s9',this)">9. Transitions & Animations</div>
+  <div class="nav-item" onclick="show('s10',this)">10. Dark Mode</div>
+  <div class="nav-item" onclick="show('s11',this)">11. Forms</div>
+  <div class="nav-item" onclick="show('s12',this)">12. Components</div>
+  <div class="nav-item" onclick="show('s13',this)">13. Tailwind in React</div>
+  <div class="nav-item" onclick="show('s14',this)">14. Advanced Tailwind</div>
+  <div class="sidebar-title">Project Level</div>
+  <div class="nav-item" onclick="show('s15',this)">15. Performance</div>
+  <div class="nav-item" onclick="show('s16',this)">16. Interview Prep</div>
+  <div class="nav-item" onclick="show('s17',this)">17. Projects</div>
+  <div class="nav-item" onclick="show('s18',this)">18. Cheat Sheet</div>
+</div>
+<div class="content">
+
+<!-- SECTION 1 -->
+<div id="s1" class="section active">
+  <div class="section-header">
+    <span class="badge badge-beginner">Beginner</span>
+    <h1 style="margin-top:.5rem;">Section 1: Introduction to Tailwind CSS</h1>
+    <p style="color:var(--muted);">What it is, why it exists, and how to set it up.</p>
+  </div>
+
+  <h2>What is Tailwind CSS?</h2>
+  <p>Tailwind CSS is a <strong>utility-first CSS framework</strong> — instead of writing custom CSS classes, you compose small, single-purpose utility classes directly in your HTML. Every class does exactly one thing.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>Traditional CSS approach</h4>
+      <pre>.card {
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}</pre>
+      <p style="font-size:13px;color:var(--muted);">Write CSS → apply class → repeat for each component</p>
+    </div>
+    <div class="card">
+      <h4>Tailwind CSS approach</h4>
+      <pre>&lt;div class="bg-white p-4 
+  rounded-lg shadow-md"&gt;
+  Card content
+&lt;/div&gt;</pre>
+      <p style="font-size:13px;color:var(--muted);">Apply utility classes directly — no CSS file needed</p>
+    </div>
+  </div>
+
+  <h2>✅ Advantages</h2>
+  <div class="grid-2">
+    <div class="card"><strong>No naming headaches</strong><p style="font-size:13px;color:var(--muted);">No more thinking of class names like .card-header-inner-left</p></div>
+    <div class="card"><strong>No CSS file bloat</strong><p style="font-size:13px;color:var(--muted);">Purging removes unused classes — final bundle is tiny</p></div>
+    <div class="card"><strong>Responsive built-in</strong><p style="font-size:13px;color:var(--muted);">sm: md: lg: prefixes make responsive design trivial</p></div>
+    <div class="card"><strong>Design system enforced</strong><p style="font-size:13px;color:var(--muted);">Spacing, colors, fonts follow consistent scales</p></div>
+  </div>
+
+  <h2>❌ Disadvantages</h2>
+  <div class="grid-2">
+    <div class="card"><strong>HTML looks verbose</strong><p style="font-size:13px;color:var(--muted);">Long class strings can look cluttered</p></div>
+    <div class="card"><strong>Learning curve</strong><p style="font-size:13px;color:var(--muted);">Memorizing utility names takes time</p></div>
+  </div>
+
+  <h2>Installation Methods</h2>
+  <div class="tab-bar">
+    <div class="tab active" onclick="switchTab(this,'cdn')">CDN (Play)</div>
+    <div class="tab" onclick="switchTab(this,'vite')">Vite Setup</div>
+    <div class="tab" onclick="switchTab(this,'react')">React Setup</div>
+  </div>
+  <div id="cdn" class="tab-content active">
+    <p>Fastest way to try Tailwind — just add one script tag. <strong>Not for production.</strong></p>
+    <pre>&lt;!-- In your &lt;head&gt; --&gt;
+&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;
+
+&lt;!-- Then use Tailwind classes anywhere --&gt;
+&lt;div class="text-center text-2xl font-bold text-blue-600 p-8"&gt;
+  Hello Tailwind!
+&lt;/div&gt;</pre>
+  </div>
+  <div id="vite" class="tab-content">
+    <pre># 1. Create a Vite project
+npm create vite@latest my-app
+
+# 2. Install Tailwind
+npm install -D tailwindcss @tailwindcss/vite
+
+# 3. In vite.config.js
+import tailwindcss from '@tailwindcss/vite'
+export default { plugins: [tailwindcss()] }
+
+# 4. In src/index.css (add at top)
+@import "tailwindcss";
+
+# 5. Run
+npm run dev</pre>
+  </div>
+  <div id="react" class="tab-content">
+    <pre># 1. Create React app with Vite
+npm create vite@latest my-react-app -- --template react
+
+cd my-react-app
+
+# 2. Install Tailwind
+npm install -D tailwindcss @tailwindcss/vite
+
+# 3. vite.config.js
+import tailwindcss from '@tailwindcss/vite'
+export default {
+  plugins: [react(), tailwindcss()],
+}
+
+# 4. src/index.css
+@import "tailwindcss";
+
+# 5. Use in components
+&lt;button className="bg-blue-500 text-white px-4 py-2 rounded"&gt;
+  Click Me
+&lt;/button&gt;</pre>
+  </div>
+
+  <h2>Recommended Folder Structure</h2>
+  <pre>my-app/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── Button.jsx
+│   │   └── Card.jsx
+│   ├── pages/
+│   │   └── Home.jsx
+│   ├── App.jsx
+│   └── index.css      ← @import "tailwindcss" here
+├── index.html
+├── vite.config.js
+└── package.json</pre>
+
+  <div class="tip"><strong>💡 Pro Tip:</strong> Install the <em>Tailwind CSS IntelliSense</em> VS Code extension for class name autocomplete and previews.</div>
+</div>
+
+<!-- SECTION 2 -->
+<div id="s2" class="section">
+  <div class="section-header">
+    <span class="badge badge-beginner">Beginner</span>
+    <h1 style="margin-top:.5rem;">Section 2: Basic Utilities</h1>
+    <p style="color:var(--muted);">Colors, spacing, borders, shadows — the building blocks.</p>
+  </div>
+
+  <h2>Color System</h2>
+  <p>Tailwind has a built-in palette with shades from <code>50</code> (lightest) to <code>950</code> (darkest).</p>
+  <div class="demo-box">
+    <div class="demo-label">Color Scale — Blue</div>
+    <div class="demo-content" style="display:flex;gap:4px;flex-wrap:wrap;">
+      <div style="width:40px;height:40px;background:#EFF6FF;border-radius:4px;" title="blue-50"></div>
+      <div style="width:40px;height:40px;background:#BFDBFE;border-radius:4px;" title="blue-200"></div>
+      <div style="width:40px;height:40px;background:#60A5FA;border-radius:4px;" title="blue-400"></div>
+      <div style="width:40px;height:40px;background:#3B82F6;border-radius:4px;" title="blue-500"></div>
+      <div style="width:40px;height:40px;background:#2563EB;border-radius:4px;" title="blue-600"></div>
+      <div style="width:40px;height:40px;background:#1D4ED8;border-radius:4px;" title="blue-700"></div>
+      <div style="width:40px;height:40px;background:#1E3A8A;border-radius:4px;" title="blue-900"></div>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>Concept</th><th>Tailwind Class</th><th>CSS Equivalent</th></tr>
+    <tr><td>Background color</td><td><code>bg-blue-500</code></td><td><code>background-color: #3B82F6</code></td></tr>
+    <tr><td>Text color</td><td><code>text-red-600</code></td><td><code>color: #DC2626</code></td></tr>
+    <tr><td>Border color</td><td><code>border-green-400</code></td><td><code>border-color: #4ADE80</code></td></tr>
+  </table>
+
+  <h2>Spacing (Padding & Margin)</h2>
+  <p>Tailwind uses a 4px base unit. <code>p-1</code> = 4px, <code>p-4</code> = 16px, <code>p-8</code> = 32px.</p>
+  <table>
+    <tr><th>Class</th><th>Value</th><th>Direction</th></tr>
+    <tr><td><code>p-4</code></td><td>16px all sides</td><td>Padding</td></tr>
+    <tr><td><code>px-4</code></td><td>16px left+right</td><td>Padding X axis</td></tr>
+    <tr><td><code>py-2</code></td><td>8px top+bottom</td><td>Padding Y axis</td></tr>
+    <tr><td><code>pt-3</code></td><td>12px top only</td><td>Padding Top</td></tr>
+    <tr><td><code>m-4</code></td><td>16px all sides</td><td>Margin</td></tr>
+    <tr><td><code>mx-auto</code></td><td>auto left+right</td><td>Center horizontally</td></tr>
+    <tr><td><code>mb-6</code></td><td>24px bottom</td><td>Margin Bottom</td></tr>
+  </table>
+
+  <h2>Width & Height</h2>
+  <table>
+    <tr><th>Class</th><th>Value</th></tr>
+    <tr><td><code>w-full</code></td><td>width: 100%</td></tr>
+    <tr><td><code>w-1/2</code></td><td>width: 50%</td></tr>
+    <tr><td><code>w-64</code></td><td>width: 256px</td></tr>
+    <tr><td><code>w-screen</code></td><td>width: 100vw</td></tr>
+    <tr><td><code>h-screen</code></td><td>height: 100vh</td></tr>
+    <tr><td><code>h-16</code></td><td>height: 64px</td></tr>
+    <tr><td><code>max-w-xl</code></td><td>max-width: 36rem</td></tr>
+  </table>
+
+  <h2>Typography</h2>
+  <table>
+    <tr><th>Class</th><th>Value</th></tr>
+    <tr><td><code>text-xs</code></td><td>font-size: 12px</td></tr>
+    <tr><td><code>text-sm</code></td><td>font-size: 14px</td></tr>
+    <tr><td><code>text-base</code></td><td>font-size: 16px</td></tr>
+    <tr><td><code>text-lg</code></td><td>font-size: 18px</td></tr>
+    <tr><td><code>text-xl</code></td><td>font-size: 20px</td></tr>
+    <tr><td><code>text-2xl</code></td><td>font-size: 24px</td></tr>
+    <tr><td><code>font-bold</code></td><td>font-weight: 700</td></tr>
+    <tr><td><code>font-semibold</code></td><td>font-weight: 600</td></tr>
+    <tr><td><code>font-medium</code></td><td>font-weight: 500</td></tr>
+  </table>
+
+  <h2>Border & Border Radius</h2>
+  <table>
+    <tr><th>Class</th><th>Value</th></tr>
+    <tr><td><code>border</code></td><td>1px solid border</td></tr>
+    <tr><td><code>border-2</code></td><td>2px solid border</td></tr>
+    <tr><td><code>rounded</code></td><td>border-radius: 4px</td></tr>
+    <tr><td><code>rounded-lg</code></td><td>border-radius: 8px</td></tr>
+    <tr><td><code>rounded-full</code></td><td>border-radius: 9999px (pill)</td></tr>
+    <tr><td><code>rounded-2xl</code></td><td>border-radius: 16px</td></tr>
+  </table>
+
+  <h2>Shadow & Opacity</h2>
+  <div class="grid-3" style="grid-template-columns:1fr 1fr 1fr;">
+    <div style="background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.1);padding:1rem;text-align:center;font-size:13px;"><code>shadow-sm</code></div>
+    <div style="background:#fff;border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,.1);padding:1rem;text-align:center;font-size:13px;"><code>shadow-md</code></div>
+    <div style="background:#fff;border-radius:8px;box-shadow:0 20px 25px rgba(0,0,0,.15);padding:1rem;text-align:center;font-size:13px;"><code>shadow-xl</code></div>
+  </div>
+
+  <h2>Complete Card Example</h2>
+  <pre>&lt;div class="max-w-sm mx-auto bg-white rounded-2xl shadow-lg p-6 border border-gray-100"&gt;
+  &lt;div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4"&gt;
+    &lt;span class="text-blue-600 text-xl"&gt;🚀&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;h2 class="text-xl font-bold text-gray-900 mb-2"&gt;Card Title&lt;/h2&gt;
+  &lt;p class="text-gray-500 text-sm leading-relaxed"&gt;
+    This is a beautifully styled card using only Tailwind utility classes.
+  &lt;/p&gt;
+  &lt;button class="mt-4 w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700"&gt;
+    Learn More
+  &lt;/button&gt;
+&lt;/div&gt;</pre>
+
+  <div class="comp-demo">
+    <div style="max-width:320px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,.1);padding:24px;border:1px solid #F3F4F6;">
+      <div style="width:48px;height:48px;background:#DBEAFE;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px;">🚀</div>
+      <div style="font-size:18px;font-weight:700;color:#111827;margin-bottom:8px;">Card Title</div>
+      <p style="color:#6B7280;font-size:14px;line-height:1.7;">This is a beautifully styled card using only Tailwind utility classes.</p>
+      <button style="margin-top:16px;width:100%;background:#2563EB;color:#fff;padding:10px;border-radius:8px;font-weight:600;border:none;cursor:pointer;">Learn More</button>
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--muted);text-align:center;">↑ Live Preview of the code above</p>
+</div>
+
+<!-- SECTION 3 -->
+<div id="s3" class="section">
+  <div class="section-header">
+    <span class="badge badge-beginner">Beginner</span>
+    <h1 style="margin-top:.5rem;">Section 3: Flexbox</h1>
+    <p style="color:var(--muted);">Flexible layouts made effortless with utility classes.</p>
+  </div>
+
+  <h2>Flexbox Core Classes</h2>
+  <table>
+    <tr><th>Tailwind</th><th>CSS</th><th>Effect</th></tr>
+    <tr><td><code>flex</code></td><td>display: flex</td><td>Enable flexbox</td></tr>
+    <tr><td><code>flex-row</code></td><td>flex-direction: row</td><td>Horizontal (default)</td></tr>
+    <tr><td><code>flex-col</code></td><td>flex-direction: column</td><td>Vertical</td></tr>
+    <tr><td><code>flex-wrap</code></td><td>flex-wrap: wrap</td><td>Wrap to next line</td></tr>
+    <tr><td><code>flex-1</code></td><td>flex: 1 1 0%</td><td>Grow to fill space</td></tr>
+    <tr><td><code>flex-none</code></td><td>flex: none</td><td>Don't shrink/grow</td></tr>
+  </table>
+
+  <h2>Justify Content</h2>
+  <table>
+    <tr><th>Tailwind</th><th>CSS Value</th></tr>
+    <tr><td><code>justify-start</code></td><td>flex-start</td></tr>
+    <tr><td><code>justify-center</code></td><td>center</td></tr>
+    <tr><td><code>justify-end</code></td><td>flex-end</td></tr>
+    <tr><td><code>justify-between</code></td><td>space-between</td></tr>
+    <tr><td><code>justify-around</code></td><td>space-around</td></tr>
+    <tr><td><code>justify-evenly</code></td><td>space-evenly</td></tr>
+  </table>
+
+  <h2>Align Items</h2>
+  <table>
+    <tr><th>Tailwind</th><th>CSS Value</th></tr>
+    <tr><td><code>items-start</code></td><td>align-items: flex-start</td></tr>
+    <tr><td><code>items-center</code></td><td>align-items: center</td></tr>
+    <tr><td><code>items-end</code></td><td>align-items: flex-end</td></tr>
+    <tr><td><code>items-stretch</code></td><td>align-items: stretch</td></tr>
+  </table>
+
+  <h2>Gap</h2>
+  <p><code>gap-4</code> = 16px gap between flex children. Also <code>gap-x-4</code> (horizontal only) and <code>gap-y-4</code>.</p>
+
+  <h2>Live Flexbox Examples</h2>
+  <div class="demo-box">
+    <div class="demo-label">justify-between + items-center (Navbar pattern)</div>
+    <div class="demo-content" style="display:flex;justify-content:space-between;align-items:center;background:#F8FAFC;padding:.75rem 1rem;border-radius:6px;">
+      <span style="font-weight:700;color:var(--accent);">Logo</span>
+      <div style="display:flex;gap:.5rem;">
+        <span style="font-size:13px;color:var(--muted);">Home</span>
+        <span style="font-size:13px;color:var(--muted);">About</span>
+        <span style="font-size:13px;color:var(--muted);">Contact</span>
+      </div>
+      <button style="background:var(--accent);color:#fff;border:none;padding:5px 14px;border-radius:6px;font-size:13px;cursor:pointer;">Sign In</button>
+    </div>
+  </div>
+
+  <div class="demo-box">
+    <div class="demo-label">flex-col + gap-4 (Stacked cards)</div>
+    <div class="demo-content" style="display:flex;flex-direction:column;gap:8px;">
+      <div style="background:#EFF6FF;padding:.6rem 1rem;border-radius:6px;font-size:13px;font-weight:600;">Card 1</div>
+      <div style="background:#F0FDF4;padding:.6rem 1rem;border-radius:6px;font-size:13px;font-weight:600;">Card 2</div>
+      <div style="background:#FFF7ED;padding:.6rem 1rem;border-radius:6px;font-size:13px;font-weight:600;">Card 3</div>
+    </div>
+  </div>
+
+  <div class="demo-box">
+    <div class="demo-label">flex-wrap + gap-2 (Tag cloud)</div>
+    <div class="demo-content" style="display:flex;flex-wrap:wrap;gap:8px;">
+      <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Tailwind</span><span class="tag">Node.js</span><span class="tag">TypeScript</span>
+    </div>
+  </div>
+
+  <h2>Flexbox Code: Full Card Row</h2>
+  <pre>&lt;!-- Three-card row with equal spacing --&gt;
+&lt;div class="flex gap-4 p-4"&gt;
+  &lt;div class="flex-1 bg-white rounded-xl shadow p-4"&gt;
+    &lt;h3 class="font-bold text-gray-900"&gt;Card 1&lt;/h3&gt;
+    &lt;p class="text-gray-500 text-sm"&gt;Description text&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="flex-1 bg-white rounded-xl shadow p-4"&gt;
+    &lt;h3 class="font-bold text-gray-900"&gt;Card 2&lt;/h3&gt;
+    &lt;p class="text-gray-500 text-sm"&gt;Description text&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="flex-1 bg-white rounded-xl shadow p-4"&gt;
+    &lt;h3 class="font-bold text-gray-900"&gt;Card 3&lt;/h3&gt;
+    &lt;p class="text-gray-500 text-sm"&gt;Description text&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+  <div class="interview-q"><strong>Q: What's the difference between justify-content and align-items in flexbox?</strong><p>justify-content controls alignment along the main axis (horizontal in flex-row). align-items controls alignment along the cross axis (vertical in flex-row). Use justify-between to spread items horizontally, items-center to vertically center them.</p></div>
+</div>
+
+<!-- SECTION 4 -->
+<div id="s4" class="section">
+  <div class="section-header">
+    <span class="badge badge-beginner">Beginner</span>
+    <h1 style="margin-top:.5rem;">Section 4: Grid</h1>
+    <p style="color:var(--muted);">Two-dimensional layouts for dashboards and card grids.</p>
+  </div>
+
+  <h2>Grid Core Classes</h2>
+  <table>
+    <tr><th>Tailwind</th><th>CSS</th></tr>
+    <tr><td><code>grid</code></td><td>display: grid</td></tr>
+    <tr><td><code>grid-cols-2</code></td><td>grid-template-columns: repeat(2, 1fr)</td></tr>
+    <tr><td><code>grid-cols-3</code></td><td>grid-template-columns: repeat(3, 1fr)</td></tr>
+    <tr><td><code>grid-cols-12</code></td><td>grid-template-columns: repeat(12, 1fr)</td></tr>
+    <tr><td><code>col-span-2</code></td><td>grid-column: span 2</td></tr>
+    <tr><td><code>col-span-full</code></td><td>grid-column: 1 / -1 (full width)</td></tr>
+    <tr><td><code>grid-rows-3</code></td><td>grid-template-rows: repeat(3, 1fr)</td></tr>
+    <tr><td><code>row-span-2</code></td><td>grid-row: span 2</td></tr>
+    <tr><td><code>gap-4</code></td><td>gap: 1rem</td></tr>
+  </table>
+
+  <h2>3-Column Grid Example</h2>
+  <pre>&lt;div class="grid grid-cols-3 gap-6 p-6"&gt;
+  &lt;div class="bg-white rounded-xl shadow p-4"&gt;Item 1&lt;/div&gt;
+  &lt;div class="bg-white rounded-xl shadow p-4"&gt;Item 2&lt;/div&gt;
+  &lt;div class="bg-white rounded-xl shadow p-4"&gt;Item 3&lt;/div&gt;
+  &lt;div class="bg-white rounded-xl shadow p-4 col-span-2"&gt;Wide Item (spans 2)&lt;/div&gt;
+  &lt;div class="bg-white rounded-xl shadow p-4"&gt;Item 5&lt;/div&gt;
+&lt;/div&gt;</pre>
+
+  <div class="comp-demo">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+      <div style="background:#EFF6FF;padding:.75rem;border-radius:8px;font-size:12px;font-weight:600;text-align:center;">Item 1</div>
+      <div style="background:#F0FDF4;padding:.75rem;border-radius:8px;font-size:12px;font-weight:600;text-align:center;">Item 2</div>
+      <div style="background:#FFF7ED;padding:.75rem;border-radius:8px;font-size:12px;font-weight:600;text-align:center;">Item 3</div>
+      <div style="background:#FDF4FF;padding:.75rem;border-radius:8px;font-size:12px;font-weight:600;text-align:center;grid-column:span 2;">Wide Item (col-span-2)</div>
+      <div style="background:#FFF1F2;padding:.75rem;border-radius:8px;font-size:12px;font-weight:600;text-align:center;">Item 5</div>
+    </div>
+  </div>
+
+  <h2>Responsive Grid</h2>
+  <pre>&lt;!-- 1 col on mobile, 2 on tablet, 3 on desktop --&gt;
+&lt;div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"&gt;
+  &lt;!-- cards --&gt;
+&lt;/div&gt;</pre>
+
+  <h2>Dashboard Layout with Grid</h2>
+  <pre>&lt;div class="grid grid-cols-12 gap-4 p-4"&gt;
+  &lt;!-- Sidebar: 3 cols --&gt;
+  &lt;aside class="col-span-3 bg-gray-900 rounded-xl p-4 h-screen"&gt;
+    Sidebar
+  &lt;/aside&gt;
+
+  &lt;!-- Main content: 9 cols --&gt;
+  &lt;main class="col-span-9"&gt;
+    &lt;!-- Stats row: 4 equal columns --&gt;
+    &lt;div class="grid grid-cols-4 gap-4 mb-6"&gt;
+      &lt;div class="bg-white rounded-xl shadow p-4"&gt;Total Users&lt;/div&gt;
+      &lt;div class="bg-white rounded-xl shadow p-4"&gt;Revenue&lt;/div&gt;
+      &lt;div class="bg-white rounded-xl shadow p-4"&gt;Orders&lt;/div&gt;
+      &lt;div class="bg-white rounded-xl shadow p-4"&gt;Growth&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- Chart + Table --&gt;
+    &lt;div class="grid grid-cols-5 gap-4"&gt;
+      &lt;div class="col-span-3 bg-white rounded-xl shadow p-4"&gt;Chart&lt;/div&gt;
+      &lt;div class="col-span-2 bg-white rounded-xl shadow p-4"&gt;Recent Activity&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+&lt;/div&gt;</pre>
+
+  <div class="interview-q"><strong>Q: When to use Grid vs Flexbox?</strong><p>Use <strong>Flexbox</strong> for 1D layouts (row OR column — nav bars, button groups, card rows). Use <strong>Grid</strong> for 2D layouts (rows AND columns simultaneously — dashboards, photo galleries, page layouts).</p></div>
+</div>
+
+<!-- SECTION 5 -->
+<div id="s5" class="section">
+  <div class="section-header">
+    <span class="badge badge-intermediate">Intermediate</span>
+    <h1 style="margin-top:.5rem;">Section 5: Positioning</h1>
+    <p style="color:var(--muted);">Control exactly where elements appear on the page.</p>
+  </div>
+
+  <table>
+    <tr><th>Tailwind</th><th>CSS</th><th>Use Case</th></tr>
+    <tr><td><code>static</code></td><td>position: static</td><td>Default flow</td></tr>
+    <tr><td><code>relative</code></td><td>position: relative</td><td>Offset from normal position; parent for absolute children</td></tr>
+    <tr><td><code>absolute</code></td><td>position: absolute</td><td>Remove from flow; position relative to nearest positioned ancestor</td></tr>
+    <tr><td><code>fixed</code></td><td>position: fixed</td><td>Fixed to viewport (sticky header, floating button)</td></tr>
+    <tr><td><code>sticky</code></td><td>position: sticky</td><td>Sticks to edge when scrolling past</td></tr>
+  </table>
+
+  <h2>Inset / Offset Classes</h2>
+  <table>
+    <tr><th>Tailwind</th><th>CSS</th></tr>
+    <tr><td><code>top-0</code></td><td>top: 0</td></tr>
+    <tr><td><code>right-4</code></td><td>right: 16px</td></tr>
+    <tr><td><code>bottom-0</code></td><td>bottom: 0</td></tr>
+    <tr><td><code>left-1/2</code></td><td>left: 50%</td></tr>
+    <tr><td><code>inset-0</code></td><td>top/right/bottom/left: 0</td></tr>
+    <tr><td><code>-translate-x-1/2</code></td><td>transform: translateX(-50%)</td></tr>
+  </table>
+
+  <h2>Z-Index</h2>
+  <table>
+    <tr><th>Tailwind</th><th>CSS</th></tr>
+    <tr><td><code>z-0</code></td><td>z-index: 0</td></tr>
+    <tr><td><code>z-10</code></td><td>z-index: 10</td></tr>
+    <tr><td><code>z-50</code></td><td>z-index: 50</td></tr>
+    <tr><td><code>z-auto</code></td><td>z-index: auto</td></tr>
+  </table>
+
+  <h2>Common Positioning Patterns</h2>
+  <pre>&lt;!-- Badge on avatar --&gt;
+&lt;div class="relative w-12 h-12"&gt;
+  &lt;img class="rounded-full w-full h-full" src="avatar.jpg" /&gt;
+  &lt;span class="absolute bottom-0 right-0 w-3 h-3 bg-green-400 
+    rounded-full border-2 border-white"&gt;&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Centered modal overlay --&gt;
+&lt;div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50"&gt;
+  &lt;div class="bg-white rounded-xl p-6 shadow-2xl max-w-md w-full"&gt;
+    Modal Content
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Fixed top navbar --&gt;
+&lt;nav class="fixed top-0 left-0 right-0 bg-white shadow z-40 px-6 py-3 
+  flex justify-between items-center"&gt;
+  Navbar
+&lt;/nav&gt;
+
+&lt;!-- Sticky sidebar --&gt;
+&lt;aside class="sticky top-4 h-fit"&gt;
+  Sidebar stays visible while scrolling
+&lt;/aside&gt;</pre>
+
+  <div class="demo-box">
+    <div class="demo-label">Absolute positioning — badge on card</div>
+    <div class="demo-content">
+      <div style="position:relative;display:inline-block;background:#fff;border:1px solid var(--border);border-radius:12px;padding:1rem 1.5rem;min-width:180px;">
+        <span style="position:absolute;top:-8px;right:-8px;background:#EF4444;color:#fff;font-size:11px;font-weight:700;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;">3</span>
+        <div style="font-weight:600;font-size:14px;">Notifications</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">You have 3 unread</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 6 -->
+<div id="s6" class="section">
+  <div class="section-header">
+    <span class="badge badge-intermediate">Intermediate</span>
+    <h1 style="margin-top:.5rem;">Section 6: Responsive Design</h1>
+    <p style="color:var(--muted);">Mobile-first breakpoints for every screen size.</p>
+  </div>
+
+  <h2>Breakpoint System</h2>
+  <p>Tailwind is <strong>mobile-first</strong>: unprefixed classes apply to all sizes; prefixed classes apply at that breakpoint and above.</p>
+  <table>
+    <tr><th>Prefix</th><th>Min Width</th><th>Device</th></tr>
+    <tr><td>(none)</td><td>0px</td><td>Mobile (all screens)</td></tr>
+    <tr><td><code>sm:</code></td><td>640px</td><td>Small tablets</td></tr>
+    <tr><td><code>md:</code></td><td>768px</td><td>Tablets</td></tr>
+    <tr><td><code>lg:</code></td><td>1024px</td><td>Laptops</td></tr>
+    <tr><td><code>xl:</code></td><td>1280px</td><td>Desktops</td></tr>
+    <tr><td><code>2xl:</code></td><td>1536px</td><td>Large screens</td></tr>
+  </table>
+
+  <div class="tip"><strong>Mobile First Rule:</strong> Write styles for mobile first (no prefix), then override for larger screens using sm:, md:, lg: prefixes.</div>
+
+  <h2>Responsive Navbar</h2>
+  <pre>&lt;nav class="bg-white shadow"&gt;
+  &lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"&gt;
+    &lt;div class="flex justify-between items-center h-16"&gt;
+      &lt;span class="font-bold text-xl text-blue-600"&gt;Brand&lt;/span&gt;
+
+      &lt;!-- Desktop menu (hidden on mobile) --&gt;
+      &lt;div class="hidden md:flex items-center gap-6"&gt;
+        &lt;a class="text-gray-600 hover:text-blue-600"&gt;Home&lt;/a&gt;
+        &lt;a class="text-gray-600 hover:text-blue-600"&gt;About&lt;/a&gt;
+        &lt;a class="bg-blue-600 text-white px-4 py-2 rounded-lg"&gt;Contact&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Mobile hamburger (hidden on desktop) --&gt;
+      &lt;button class="md:hidden text-gray-500"&gt;☰&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</pre>
+
+  <h2>Responsive Cards</h2>
+  <pre>&lt;!-- 1 col → 2 col → 3 col → 4 col --&gt;
+&lt;div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"&gt;
+  &lt;div class="bg-white rounded-xl shadow p-4"&gt;
+    &lt;img class="w-full h-40 object-cover rounded-lg mb-3" src="img.jpg" /&gt;
+    &lt;h3 class="font-semibold text-gray-900"&gt;Product Name&lt;/h3&gt;
+    &lt;p class="text-gray-500 text-sm"&gt;$29.99&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;!-- more cards --&gt;
+&lt;/div&gt;</pre>
+
+  <h2>Responsive Typography</h2>
+  <pre>&lt;h1 class="text-2xl md:text-4xl lg:text-6xl font-bold"&gt;
+  Big Heading
+&lt;/h1&gt;
+&lt;p class="text-sm md:text-base lg:text-lg text-gray-600"&gt;
+  Responsive paragraph
+&lt;/p&gt;</pre>
+
+  <div class="interview-q"><strong>Q: What does "mobile-first" mean in Tailwind?</strong><p>It means base styles (no prefix) apply to all screen sizes including mobile. Breakpoint prefixes only add styles at that size and above. So <code>text-sm md:text-xl</code> means: 14px on mobile, 20px on tablets and up.</p></div>
+</div>
+
+<!-- SECTION 7 -->
+<div id="s7" class="section">
+  <div class="section-header">
+    <span class="badge badge-intermediate">Intermediate</span>
+    <h1 style="margin-top:.5rem;">Section 7: Typography</h1>
+    <p style="color:var(--muted);">Beautiful text with fine-grained control.</p>
+  </div>
+
+  <h2>Font Family</h2>
+  <table>
+    <tr><th>Tailwind</th><th>CSS</th></tr>
+    <tr><td><code>font-sans</code></td><td>ui-sans-serif, system-ui, ...</td></tr>
+    <tr><td><code>font-serif</code></td><td>ui-serif, Georgia, ...</td></tr>
+    <tr><td><code>font-mono</code></td><td>ui-monospace, monospace</td></tr>
+  </table>
+
+  <h2>Font Weight</h2>
+  <div class="comp-demo" style="display:flex;flex-direction:column;gap:4px;">
+    <div style="font-weight:100;font-size:15px;color:#374151;">font-thin — The quick brown fox</div>
+    <div style="font-weight:300;font-size:15px;color:#374151;">font-light — The quick brown fox</div>
+    <div style="font-weight:400;font-size:15px;color:#374151;">font-normal — The quick brown fox</div>
+    <div style="font-weight:500;font-size:15px;color:#374151;">font-medium — The quick brown fox</div>
+    <div style="font-weight:600;font-size:15px;color:#374151;">font-semibold — The quick brown fox</div>
+    <div style="font-weight:700;font-size:15px;color:#374151;">font-bold — The quick brown fox</div>
+    <div style="font-weight:900;font-size:15px;color:#374151;">font-black — The quick brown fox</div>
+  </div>
+
+  <h2>Line Height & Letter Spacing</h2>
+  <table>
+    <tr><th>Class</th><th>Value</th></tr>
+    <tr><td><code>leading-none</code></td><td>line-height: 1</td></tr>
+    <tr><td><code>leading-tight</code></td><td>line-height: 1.25</td></tr>
+    <tr><td><code>leading-normal</code></td><td>line-height: 1.5</td></tr>
+    <tr><td><code>leading-relaxed</code></td><td>line-height: 1.625</td></tr>
+    <tr><td><code>leading-loose</code></td><td>line-height: 2</td></tr>
+    <tr><td><code>tracking-tight</code></td><td>letter-spacing: -0.025em</td></tr>
+    <tr><td><code>tracking-wide</code></td><td>letter-spacing: 0.025em</td></tr>
+    <tr><td><code>tracking-widest</code></td><td>letter-spacing: 0.1em</td></tr>
+  </table>
+
+  <h2>Text Utilities</h2>
+  <table>
+    <tr><th>Class</th><th>CSS</th></tr>
+    <tr><td><code>text-center</code></td><td>text-align: center</td></tr>
+    <tr><td><code>text-right</code></td><td>text-align: right</td></tr>
+    <tr><td><code>uppercase</code></td><td>text-transform: uppercase</td></tr>
+    <tr><td><code>capitalize</code></td><td>text-transform: capitalize</td></tr>
+    <tr><td><code>truncate</code></td><td>overflow: hidden; text-overflow: ellipsis; white-space: nowrap</td></tr>
+    <tr><td><code>line-clamp-3</code></td><td>Clamp to 3 lines with ellipsis</td></tr>
+    <tr><td><code>underline</code></td><td>text-decoration: underline</td></tr>
+    <tr><td><code>no-underline</code></td><td>text-decoration: none</td></tr>
+  </table>
+
+  <h2>Blog Article Typography Example</h2>
+  <pre>&lt;article class="max-w-2xl mx-auto px-4 py-12"&gt;
+  &lt;p class="text-sm font-semibold text-blue-600 uppercase tracking-widest mb-2"&gt;
+    Technology
+  &lt;/p&gt;
+  &lt;h1 class="text-4xl font-black text-gray-900 leading-tight mb-4"&gt;
+    The Future of Web Development
+  &lt;/h1&gt;
+  &lt;p class="text-xl text-gray-500 leading-relaxed mb-8"&gt;
+    A deep dive into modern frameworks and what's coming next.
+  &lt;/p&gt;
+  &lt;p class="text-gray-700 leading-loose text-base"&gt;
+    Paragraph body text with relaxed line height for readability...
+  &lt;/p&gt;
+&lt;/article&gt;</pre>
+</div>
+
+<!-- SECTION 8 -->
+<div id="s8" class="section">
+  <div class="section-header">
+    <span class="badge badge-intermediate">Intermediate</span>
+    <h1 style="margin-top:.5rem;">Section 8: Hover & States</h1>
+    <p style="color:var(--muted);">Interactivity without writing a single line of JavaScript.</p>
+  </div>
+
+  <h2>State Modifiers</h2>
+  <table>
+    <tr><th>Modifier</th><th>Applies when…</th><th>Example</th></tr>
+    <tr><td><code>hover:</code></td><td>Mouse over</td><td><code>hover:bg-blue-700</code></td></tr>
+    <tr><td><code>focus:</code></td><td>Element focused (keyboard/click)</td><td><code>focus:ring-2</code></td></tr>
+    <tr><td><code>active:</code></td><td>Being clicked/pressed</td><td><code>active:scale-95</code></td></tr>
+    <tr><td><code>disabled:</code></td><td>Form element is disabled</td><td><code>disabled:opacity-50</code></td></tr>
+    <tr><td><code>checked:</code></td><td>Checkbox/radio is checked</td><td><code>checked:bg-blue-500</code></td></tr>
+    <tr><td><code>group-hover:</code></td><td>Ancestor with .group is hovered</td><td><code>group-hover:text-blue-600</code></td></tr>
+    <tr><td><code>peer-focus:</code></td><td>Sibling with .peer is focused</td><td><code>peer-focus:text-blue-600</code></td></tr>
+  </table>
+
+  <h2>Button States</h2>
+  <pre>&lt;button class="
+  bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold
+  hover:bg-blue-700
+  active:scale-95
+  focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2
+  disabled:opacity-50 disabled:cursor-not-allowed
+  transition-all duration-150
+"&gt;
+  Click Me
+&lt;/button&gt;</pre>
+
+  <h2>Group Hover Pattern</h2>
+  <pre>&lt;!-- When card is hovered, reveal the button --&gt;
+&lt;div class="group relative bg-white rounded-xl overflow-hidden"&gt;
+  &lt;img src="photo.jpg" class="w-full h-48 object-cover" /&gt;
+  &lt;!-- Hidden overlay, shown on group hover --&gt;
+  &lt;div class="
+    absolute inset-0 bg-black/50
+    opacity-0 group-hover:opacity-100
+    transition-opacity duration-300
+    flex items-center justify-center
+  "&gt;
+    &lt;button class="bg-white text-gray-900 px-4 py-2 rounded-lg font-semibold"&gt;
+      View Details
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+  <h2>Peer — Floating Label Input</h2>
+  <pre>&lt;div class="relative"&gt;
+  &lt;input
+    id="email"
+    type="email"
+    placeholder=" "
+    class="peer w-full border border-gray-300 rounded-lg px-3 pt-5 pb-2
+      focus:outline-none focus:border-blue-500"
+  /&gt;
+  &lt;label
+    for="email"
+    class="absolute left-3 top-2 text-xs text-gray-500
+      peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-base
+      peer-focus:top-2 peer-focus:text-xs peer-focus:text-blue-500
+      transition-all duration-150"
+  &gt;
+    Email Address
+  &lt;/label&gt;
+&lt;/div&gt;</pre>
+
+  <div class="interview-q"><strong>Q: What is the "group" modifier in Tailwind?</strong><p>Add <code>group</code> class to a parent element. Then use <code>group-hover:</code> on any descendant to apply styles when the parent is hovered. This enables complex hover effects (showing buttons on card hover, changing icon color when nav item hovered) without JavaScript.</p></div>
+</div>
+
+<!-- SECTION 9 -->
+<div id="s9" class="section">
+  <div class="section-header">
+    <span class="badge badge-advanced">Advanced</span>
+    <h1 style="margin-top:.5rem;">Section 9: Transitions & Animations</h1>
+    <p style="color:var(--muted);">Smooth, performant motion with Tailwind utilities.</p>
+  </div>
+
+  <h2>Transitions</h2>
+  <table>
+    <tr><th>Class</th><th>Effect</th></tr>
+    <tr><td><code>transition</code></td><td>Transitions color, background, border, opacity, shadow, transform</td></tr>
+    <tr><td><code>transition-all</code></td><td>Transition all CSS properties</td></tr>
+    <tr><td><code>transition-colors</code></td><td>Only color properties</td></tr>
+    <tr><td><code>transition-transform</code></td><td>Only transform</td></tr>
+    <tr><td><code>duration-150</code></td><td>150ms duration</td></tr>
+    <tr><td><code>duration-300</code></td><td>300ms duration</td></tr>
+    <tr><td><code>duration-500</code></td><td>500ms duration</td></tr>
+    <tr><td><code>delay-100</code></td><td>100ms delay before transition starts</td></tr>
+    <tr><td><code>ease-in</code></td><td>Starts slow, ends fast</td></tr>
+    <tr><td><code>ease-out</code></td><td>Starts fast, ends slow (feels snappy)</td></tr>
+    <tr><td><code>ease-in-out</code></td><td>Slow start and end</td></tr>
+  </table>
+
+  <h2>Transform Classes</h2>
+  <table>
+    <tr><th>Class</th><th>Effect</th></tr>
+    <tr><td><code>scale-95</code></td><td>transform: scale(0.95)</td></tr>
+    <tr><td><code>scale-110</code></td><td>transform: scale(1.10)</td></tr>
+    <tr><td><code>rotate-45</code></td><td>transform: rotate(45deg)</td></tr>
+    <tr><td><code>rotate-180</code></td><td>transform: rotate(180deg)</td></tr>
+    <tr><td><code>translate-x-4</code></td><td>transform: translateX(16px)</td></tr>
+    <tr><td><code>-translate-y-1</code></td><td>transform: translateY(-4px)</td></tr>
+    <tr><td><code>skew-x-6</code></td><td>transform: skewX(6deg)</td></tr>
+  </table>
+
+  <h2>Built-in Animation Classes</h2>
+  <table>
+    <tr><th>Class</th><th>Effect</th></tr>
+    <tr><td><code>animate-spin</code></td><td>Continuous 360° rotation (loading spinners)</td></tr>
+    <tr><td><code>animate-ping</code></td><td>Pulse expand effect (notification badges)</td></tr>
+    <tr><td><code>animate-pulse</code></td><td>Fade in/out (skeleton loaders)</td></tr>
+    <tr><td><code>animate-bounce</code></td><td>Up/down bounce (scroll indicators)</td></tr>
+  </table>
+
+  <h2>Real-World Examples</h2>
+  <pre>&lt;!-- Hover lift card --&gt;
+&lt;div class="bg-white rounded-xl shadow-md p-6
+  hover:shadow-xl hover:-translate-y-1
+  transition-all duration-300 ease-out cursor-pointer"&gt;
+  Hover me to lift!
+&lt;/div&gt;
+
+&lt;!-- Loading spinner --&gt;
+&lt;div class="w-8 h-8 border-4 border-gray-200 border-t-blue-600
+  rounded-full animate-spin"&gt;&lt;/div&gt;
+
+&lt;!-- Skeleton loader --&gt;
+&lt;div class="animate-pulse space-y-3"&gt;
+  &lt;div class="h-4 bg-gray-200 rounded w-3/4"&gt;&lt;/div&gt;
+  &lt;div class="h-4 bg-gray-200 rounded"&gt;&lt;/div&gt;
+  &lt;div class="h-4 bg-gray-200 rounded w-5/6"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Active button press --&gt;
+&lt;button class="active:scale-95 transition-transform duration-75"&gt;
+  Press me
+&lt;/button&gt;
+
+&lt;!-- Accordion arrow rotation --&gt;
+&lt;svg class="transition-transform duration-300 rotate-0 [.open_&]:rotate-180"&gt;
+  &lt;!-- chevron --&gt;
+&lt;/svg&gt;</pre>
+
+  <div class="interview-q"><strong>Q: How do you create a loading spinner in Tailwind?</strong><p>Use <code>animate-spin</code> with a partially bordered circle: <code>w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin</code>. The transparent sides of the border create the spinner appearance.</p></div>
+</div>
+
+<!-- SECTION 10 -->
+<div id="s10" class="section">
+  <div class="section-header">
+    <span class="badge badge-advanced">Advanced</span>
+    <h1 style="margin-top:.5rem;">Section 10: Dark Mode</h1>
+    <p style="color:var(--muted);">System-aware or user-toggled dark themes.</p>
+  </div>
+
+  <h2>Setup</h2>
+  <p>In Tailwind v4, dark mode uses the <code>dark:</code> modifier. It can be triggered by the OS preference or by adding a <code>dark</code> class to <code>&lt;html&gt;</code>.</p>
+
+  <pre>/* In CSS (Tailwind v4) — use class-based dark mode */
+@import "tailwindcss";
+
+/* Default: media-query based */
+/* To use class-based: */
+@custom-variant dark (&:where(.dark, .dark *));</pre>
+
+  <h2>Using dark: modifier</h2>
+  <pre>&lt;!-- Background adapts to dark mode --&gt;
+&lt;div class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white p-6"&gt;
+  &lt;h1 class="text-2xl font-bold"&gt;Dashboard&lt;/h1&gt;
+  &lt;p class="text-gray-600 dark:text-gray-400"&gt;
+    This text changes color in dark mode.
+  &lt;/p&gt;
+  &lt;div class="bg-gray-100 dark:bg-gray-800 rounded-lg p-4 mt-4"&gt;
+    Card surface adapts too.
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+  <h2>Dark Mode Toggle (JavaScript)</h2>
+  <pre>&lt;!-- HTML --&gt;
+&lt;button id="toggle" onclick="toggleDark()"
+  class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700"&gt;
+  🌙
+&lt;/button&gt;
+
+&lt;script&gt;
+  // Check saved preference
+  if (localStorage.theme === 'dark' ||
+    (!localStorage.theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark')
+  }
+
+  function toggleDark() {
+    const isDark = document.documentElement.classList.toggle('dark')
+    localStorage.theme = isDark ? 'dark' : 'light'
+    document.getElementById('toggle').textContent = isDark ? '☀️' : '🌙'
+  }
+&lt;/script&gt;</pre>
+
+  <h2>Full Dark Theme Layout</h2>
+  <pre>&lt;body class="bg-white dark:bg-gray-950 transition-colors duration-300"&gt;
+  &lt;nav class="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800
+    px-6 py-4 flex justify-between items-center"&gt;
+    &lt;span class="font-bold text-gray-900 dark:text-white"&gt;MyApp&lt;/span&gt;
+    &lt;button onclick="toggleDark()" 
+      class="w-10 h-6 bg-gray-200 dark:bg-blue-600 rounded-full relative transition-colors"&gt;
+      &lt;span class="absolute top-1 left-1 dark:left-5 w-4 h-4 bg-white rounded-full 
+        transition-all duration-200"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/nav&gt;
+
+  &lt;main class="max-w-4xl mx-auto p-8"&gt;
+    &lt;div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm 
+      dark:shadow-gray-900 border border-gray-100 dark:border-gray-700 p-6"&gt;
+      &lt;h2 class="text-xl font-semibold text-gray-900 dark:text-white"&gt;
+        Content Card
+      &lt;/h2&gt;
+      &lt;p class="text-gray-500 dark:text-gray-400 mt-2"&gt;
+        Adapts beautifully to dark mode.
+      &lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+&lt;/body&gt;</pre>
+</div>
+
+<!-- SECTION 11 -->
+<div id="s11" class="section">
+  <div class="section-header">
+    <span class="badge badge-advanced">Advanced</span>
+    <h1 style="margin-top:.5rem;">Section 11: Forms</h1>
+    <p style="color:var(--muted);">Production-ready, accessible form components.</p>
+  </div>
+
+  <h2>Text Input</h2>
+  <pre>&lt;div class="space-y-1"&gt;
+  &lt;label class="text-sm font-medium text-gray-700" for="email"&gt;
+    Email Address
+  &lt;/label&gt;
+  &lt;input
+    id="email" type="email"
+    placeholder="you@example.com"
+    class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm
+      focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+      placeholder-gray-400 transition-shadow"
+  /&gt;
+&lt;/div&gt;</pre>
+
+  <h2>Select Dropdown</h2>
+  <pre>&lt;select class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm
+  focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white
+  appearance-none cursor-pointer"&gt;
+  &lt;option&gt;Choose an option&lt;/option&gt;
+  &lt;option&gt;Option 1&lt;/option&gt;
+  &lt;option&gt;Option 2&lt;/option&gt;
+&lt;/select&gt;</pre>
+
+  <h2>Checkbox & Radio</h2>
+  <pre>&lt;!-- Checkbox --&gt;
+&lt;label class="flex items-center gap-2 cursor-pointer"&gt;
+  &lt;input type="checkbox"
+    class="w-4 h-4 text-blue-600 border-gray-300 rounded
+      focus:ring-blue-500 cursor-pointer" /&gt;
+  &lt;span class="text-sm text-gray-700"&gt;Remember me&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;!-- Radio group --&gt;
+&lt;div class="space-y-2"&gt;
+  &lt;label class="flex items-center gap-2 cursor-pointer"&gt;
+    &lt;input type="radio" name="plan" value="free"
+      class="w-4 h-4 text-blue-600 border-gray-300" /&gt;
+    &lt;span class="text-sm text-gray-700"&gt;Free Plan&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class="flex items-center gap-2 cursor-pointer"&gt;
+    &lt;input type="radio" name="plan" value="pro"
+      class="w-4 h-4 text-blue-600 border-gray-300" /&gt;
+    &lt;span class="text-sm text-gray-700"&gt;Pro Plan&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</pre>
+
+  <h2>Complete Sign-Up Form</h2>
+  <pre>&lt;form class="max-w-md mx-auto bg-white rounded-2xl shadow-lg p-8"&gt;
+  &lt;h2 class="text-2xl font-bold text-gray-900 mb-1"&gt;Create Account&lt;/h2&gt;
+  &lt;p class="text-gray-500 text-sm mb-6"&gt;Start your free trial today.&lt;/p&gt;
+
+  &lt;div class="grid grid-cols-2 gap-4 mb-4"&gt;
+    &lt;div&gt;
+      &lt;label class="block text-sm font-medium text-gray-700 mb-1"&gt;First name&lt;/label&gt;
+      &lt;input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2
+        text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" /&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;label class="block text-sm font-medium text-gray-700 mb-1"&gt;Last name&lt;/label&gt;
+      &lt;input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2
+        text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="mb-4"&gt;
+    &lt;label class="block text-sm font-medium text-gray-700 mb-1"&gt;Email&lt;/label&gt;
+    &lt;input type="email" class="w-full border border-gray-300 rounded-lg px-3 py-2
+      text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" /&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Validation error state --&gt;
+  &lt;div class="mb-4"&gt;
+    &lt;label class="block text-sm font-medium text-gray-700 mb-1"&gt;Password&lt;/label&gt;
+    &lt;input type="password"
+      class="w-full border border-red-400 rounded-lg px-3 py-2 text-sm
+        focus:ring-2 focus:ring-red-300 focus:outline-none bg-red-50" /&gt;
+    &lt;p class="text-xs text-red-500 mt-1"&gt;Password must be at least 8 characters.&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;label class="flex items-center gap-2 mb-6 cursor-pointer"&gt;
+    &lt;input type="checkbox" class="w-4 h-4 text-blue-600 rounded" /&gt;
+    &lt;span class="text-sm text-gray-600"&gt;I agree to the Terms of Service&lt;/span&gt;
+  &lt;/label&gt;
+
+  &lt;button type="submit" class="w-full bg-blue-600 text-white py-2.5 rounded-lg
+    font-semibold hover:bg-blue-700 active:scale-[0.99] transition-all"&gt;
+    Create Account
+  &lt;/button&gt;
+&lt;/form&gt;</pre>
+</div>
+
+<!-- SECTION 12 -->
+<div id="s12" class="section">
+  <div class="section-header">
+    <span class="badge badge-advanced">Advanced</span>
+    <h1 style="margin-top:.5rem;">Section 12: Components</h1>
+    <p style="color:var(--muted);">Production-ready UI components built with Tailwind.</p>
+  </div>
+
+  <h2>Button Variants</h2>
+  <pre>&lt;!-- Primary --&gt;
+&lt;button class="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold
+  hover:bg-blue-700 transition-colors"&gt;Primary&lt;/button&gt;
+
+&lt;!-- Secondary --&gt;
+&lt;button class="bg-gray-100 text-gray-900 px-4 py-2 rounded-lg font-semibold
+  hover:bg-gray-200 transition-colors"&gt;Secondary&lt;/button&gt;
+
+&lt;!-- Outline --&gt;
+&lt;button class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg
+  font-semibold hover:bg-gray-50 transition-colors"&gt;Outline&lt;/button&gt;
+
+&lt;!-- Danger --&gt;
+&lt;button class="bg-red-600 text-white px-4 py-2 rounded-lg font-semibold
+  hover:bg-red-700 transition-colors"&gt;Delete&lt;/button&gt;</pre>
+
+  <h2>Navbar</h2>
+  <pre>&lt;nav class="bg-white border-b border-gray-200 px-6 py-3"&gt;
+  &lt;div class="max-w-7xl mx-auto flex items-center justify-between"&gt;
+    &lt;a href="/" class="font-bold text-xl text-blue-600"&gt;Brand&lt;/a&gt;
+    &lt;div class="hidden md:flex items-center gap-8"&gt;
+      &lt;a href="#" class="text-gray-600 hover:text-gray-900 text-sm"&gt;Features&lt;/a&gt;
+      &lt;a href="#" class="text-gray-600 hover:text-gray-900 text-sm"&gt;Pricing&lt;/a&gt;
+      &lt;a href="#" class="text-gray-600 hover:text-gray-900 text-sm"&gt;Blog&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;div class="flex items-center gap-3"&gt;
+      &lt;button class="text-sm text-gray-700 hover:text-gray-900"&gt;Log in&lt;/button&gt;
+      &lt;button class="bg-blue-600 text-white text-sm px-4 py-2 rounded-lg
+        font-semibold hover:bg-blue-700"&gt;Get started&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</pre>
+
+  <h2>Modal</h2>
+  <pre>&lt;!-- Overlay + Modal --&gt;
+&lt;div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"&gt;
+  &lt;div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6
+    animate-[fadeIn_0.15s_ease-out]"&gt;
+    &lt;div class="flex justify-between items-center mb-4"&gt;
+      &lt;h2 class="text-lg font-bold text-gray-900"&gt;Confirm Action&lt;/h2&gt;
+      &lt;button class="text-gray-400 hover:text-gray-600 text-xl"&gt;&times;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="text-gray-500 text-sm mb-6"&gt;
+      Are you sure? This action cannot be undone.
+    &lt;/p&gt;
+    &lt;div class="flex gap-3 justify-end"&gt;
+      &lt;button class="px-4 py-2 rounded-lg text-sm font-semibold border
+        border-gray-200 hover:bg-gray-50"&gt;Cancel&lt;/button&gt;
+      &lt;button class="px-4 py-2 rounded-lg text-sm font-semibold bg-red-600
+        text-white hover:bg-red-700"&gt;Delete&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+  <h2>Table</h2>
+  <pre>&lt;div class="overflow-x-auto rounded-xl border border-gray-200"&gt;
+  &lt;table class="w-full text-sm"&gt;
+    &lt;thead class="bg-gray-50 border-b border-gray-200"&gt;
+      &lt;tr&gt;
+        &lt;th class="px-4 py-3 text-left font-semibold text-gray-500 text-xs uppercase
+          tracking-wider"&gt;Name&lt;/th&gt;
+        &lt;th class="px-4 py-3 text-left font-semibold text-gray-500 text-xs uppercase
+          tracking-wider"&gt;Status&lt;/th&gt;
+        &lt;th class="px-4 py-3 text-left font-semibold text-gray-500 text-xs uppercase
+          tracking-wider"&gt;Amount&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody class="divide-y divide-gray-100"&gt;
+      &lt;tr class="hover:bg-gray-50 transition-colors"&gt;
+        &lt;td class="px-4 py-3 font-medium text-gray-900"&gt;John Doe&lt;/td&gt;
+        &lt;td class="px-4 py-3"&gt;
+          &lt;span class="inline-flex items-center px-2.5 py-0.5 rounded-full
+            text-xs font-medium bg-green-100 text-green-700"&gt;Active&lt;/span&gt;
+        &lt;/td&gt;
+        &lt;td class="px-4 py-3 text-gray-600"&gt;$1,234.00&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</pre>
+
+  <h2>Toast Notification</h2>
+  <pre>&lt;!-- Success Toast --&gt;
+&lt;div class="fixed bottom-4 right-4 flex items-center gap-3
+  bg-white border border-gray-200 rounded-xl shadow-lg px-4 py-3 z-50
+  animate-[slideUp_0.3s_ease-out]"&gt;
+  &lt;div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center"&gt;
+    &lt;span class="text-green-600 text-sm"&gt;✓&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;p class="font-semibold text-gray-900 text-sm"&gt;Saved successfully!&lt;/p&gt;
+    &lt;p class="text-gray-500 text-xs"&gt;Your changes have been saved.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;button class="text-gray-400 hover:text-gray-600 ml-2"&gt;&times;&lt;/button&gt;
+&lt;/div&gt;</pre>
+</div>
+
+<!-- SECTION 13 -->
+<div id="s13" class="section">
+  <div class="section-header">
+    <span class="badge badge-advanced">Advanced</span>
+    <h1 style="margin-top:.5rem;">Section 13: Tailwind in React</h1>
+    <p style="color:var(--muted);">Component styling, dynamic classes, and best practices.</p>
+  </div>
+
+  <h2>Basic Component</h2>
+  <pre>// Button.jsx
+export function Button({ children, variant = 'primary', disabled }) {
+  return (
+    &lt;button
+      disabled={disabled}
+      className={`
+        px-4 py-2 rounded-lg font-semibold text-sm transition-colors
+        ${variant === 'primary'
+          ? 'bg-blue-600 text-white hover:bg-blue-700'
+          : 'bg-gray-100 text-gray-900 hover:bg-gray-200'}
+        ${disabled ? 'opacity-50 cursor-not-allowed' : ''}
+      `}
+    &gt;
+      {children}
+    &lt;/button&gt;
+  )
+}</pre>
+
+  <h2>Dynamic Classes with clsx / cn</h2>
+  <pre># Install
+npm install clsx
+
+// utils.js — cn helper
+import { clsx } from 'clsx'
+export function cn(...inputs) {
+  return clsx(inputs)
+}
+
+// Usage in component
+import { cn } from '@/lib/utils'
+
+function Badge({ variant, size, children }) {
+  return (
+    &lt;span className={cn(
+      'inline-flex items-center rounded-full font-medium',
+      {
+        'bg-blue-100 text-blue-700': variant === 'info',
+        'bg-green-100 text-green-700': variant === 'success',
+        'bg-red-100 text-red-700': variant === 'danger',
+        'px-2 py-0.5 text-xs': size === 'sm',
+        'px-3 py-1 text-sm': size === 'md',
+      }
+    )}&gt;
+      {children}
+    &lt;/span&gt;
+  )
+}</pre>
+
+  <h2>Reusable Card Component</h2>
+  <pre>function Card({ title, description, image, badge, onClick }) {
+  return (
+    &lt;div
+      onClick={onClick}
+      className="group bg-white rounded-xl border border-gray-200
+        hover:shadow-lg hover:-translate-y-0.5
+        transition-all duration-200 cursor-pointer overflow-hidden"
+    &gt;
+      {image &amp;&amp; (
+        &lt;img
+          src={image}
+          className="w-full h-48 object-cover
+            group-hover:scale-105 transition-transform duration-500"
+        /&gt;
+      )}
+      &lt;div className="p-5"&gt;
+        {badge &amp;&amp; (
+          &lt;span className="text-xs font-semibold text-blue-600 uppercase
+            tracking-wide mb-2 block"&gt;
+            {badge}
+          &lt;/span&gt;
+        )}
+        &lt;h3 className="font-bold text-gray-900 text-lg mb-1"&gt;{title}&lt;/h3&gt;
+        &lt;p className="text-gray-500 text-sm leading-relaxed"&gt;{description}&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  )
+}</pre>
+
+  <h2>Conditional Dark Mode in React</h2>
+  <pre>import { useState, useEffect } from 'react'
+
+function App() {
+  const [dark, setDark] = useState(false)
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark)
+  }, [dark])
+
+  return (
+    &lt;div className="min-h-screen bg-white dark:bg-gray-900 transition-colors"&gt;
+      &lt;button
+        onClick={() => setDark(d => !d)}
+        className="p-2 rounded-lg bg-gray-100 dark:bg-gray-700
+          text-gray-700 dark:text-gray-200"
+      &gt;
+        {dark ? '☀️ Light' : '🌙 Dark'}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  )
+}</pre>
+
+  <div class="tip"><strong>💡 Best Practice:</strong> Use <code>tailwind-merge</code> (twMerge) alongside clsx to prevent conflicting class names like <code>p-4 p-8</code> — it intelligently keeps only the last conflicting class.</div>
+</div>
+
+<!-- SECTION 14 -->
+<div id="s14" class="section">
+  <div class="section-header">
+    <span class="badge badge-advanced">Advanced</span>
+    <h1 style="margin-top:.5rem;">Section 14: Advanced Tailwind</h1>
+    <p style="color:var(--muted);">Custom themes, plugins, arbitrary values, and container queries.</p>
+  </div>
+
+  <h2>Custom Theme (Tailwind v4 CSS-first)</h2>
+  <pre>/* In your CSS file */
+@import "tailwindcss";
+
+@theme {
+  /* Custom colors */
+  --color-brand-50: #EFF6FF;
+  --color-brand-500: #3B82F6;
+  --color-brand-900: #1E3A8A;
+
+  /* Custom fonts */
+  --font-display: "Playfair Display", serif;
+
+  /* Custom spacing */
+  --spacing-18: 4.5rem;
+  --spacing-128: 32rem;
+
+  /* Custom border radius */
+  --radius-card: 1.25rem;
+}
+
+/* Usage in HTML */
+&lt;div class="bg-brand-500 text-white p-18 rounded-card font-display"&gt;
+  Custom themed element
+&lt;/div&gt;</pre>
+
+  <h2>Arbitrary Values</h2>
+  <p>Use any CSS value with square bracket notation — no need to add to theme.</p>
+  <pre>&lt;!-- Arbitrary color --&gt;
+&lt;div class="bg-[#1DA1F2]"&gt;Twitter Blue&lt;/div&gt;
+
+&lt;!-- Arbitrary size --&gt;
+&lt;div class="w-[380px] h-[calc(100vh-4rem)]"&gt;Custom size&lt;/div&gt;
+
+&lt;!-- Arbitrary grid --&gt;
+&lt;div class="grid-cols-[1fr_2fr_1fr]"&gt;Custom columns&lt;/div&gt;
+
+&lt;!-- Arbitrary CSS property with CSS variable --&gt;
+&lt;div class="[background:linear-gradient(135deg,#667eea,#764ba2)]"&gt;
+  Custom gradient
+&lt;/div&gt;
+
+&lt;!-- Arbitrary font size with line height --&gt;
+&lt;h1 class="text-[clamp(2rem,5vw,4rem)] leading-[1.1]"&gt;
+  Fluid typography
+&lt;/h1&gt;</pre>
+
+  <h2>Container Queries (v4)</h2>
+  <pre>/* Container queries — style based on parent size, not viewport */
+
+/* In CSS */
+@import "tailwindcss";
+
+/* Usage in HTML */
+&lt;div class="@container"&gt;
+  &lt;div class="grid grid-cols-1 @sm:grid-cols-2 @lg:grid-cols-3 gap-4"&gt;
+    &lt;!-- columns change based on container width, not screen width --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+  <h2>Custom Plugin (v4)</h2>
+  <pre>/* In your CSS using @layer */
+@import "tailwindcss";
+
+@utility card-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+}
+
+@utility text-gradient {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Usage */
+&lt;div class="card-glass p-6"&gt;Glassmorphism card&lt;/div&gt;
+&lt;h1 class="text-gradient text-5xl font-black"&gt;Gradient text&lt;/h1&gt;</pre>
+</div>
+
+<!-- SECTION 15 -->
+<div id="s15" class="section">
+  <div class="section-header">
+    <span class="badge badge-advanced">Advanced</span>
+    <h1 style="margin-top:.5rem;">Section 15: Performance Optimization</h1>
+    <p style="color:var(--muted);">Keep your CSS bundle tiny and load times fast.</p>
+  </div>
+
+  <h2>How Tailwind Purges CSS</h2>
+  <p>Tailwind v4 uses automatic content detection — it scans all your HTML, JS, and JSX files and generates only the CSS classes you actually use. The default output is typically 5-20KB gzipped.</p>
+
+  <div class="grid-2">
+    <div class="card" style="border-left:3px solid var(--success);">
+      <h4>Production build</h4>
+      <pre style="font-size:11px;">npm run build
+# → CSS output ~10KB (gzipped)</pre>
+    </div>
+    <div class="card" style="border-left:3px solid var(--warn);">
+      <h4>CDN (don't use in production)</h4>
+      <pre style="font-size:11px;"># CDN includes ALL Tailwind
+# → ~3.5MB (unoptimized)</pre>
+    </div>
+  </div>
+
+  <h2>Best Practices for Performance</h2>
+  <table>
+    <tr><th>Practice</th><th>Why</th></tr>
+    <tr><td>Always use production build</td><td>Vite/Webpack removes unused CSS automatically</td></tr>
+    <tr><td>Don't construct class names dynamically</td><td>Tailwind can't detect string-concatenated classes</td></tr>
+    <tr><td>Use @apply sparingly</td><td>Duplicates CSS; prefer component extraction in React/Vue</td></tr>
+    <tr><td>Avoid wildcard safelist</td><td>Safelisting regex patterns defeats purging</td></tr>
+    <tr><td>Split large bundles with code splitting</td><td>Load CSS with JS chunks using dynamic imports</td></tr>
+  </table>
+
+  <h2>The Class Purging Pitfall</h2>
+  <pre>// ❌ Bad — Tailwind can't detect this at build time
+const color = isDanger ? 'red' : 'green'
+&lt;div className={`text-${color}-600`}&gt; // 'text-red-600' never seen by scanner
+
+// ✅ Good — Full class names always visible
+const className = isDanger ? 'text-red-600' : 'text-green-600'
+&lt;div className={className}&gt;</pre>
+
+  <h2>Safelist (for dynamic classes)</h2>
+  <pre>/* tailwind.config.js (v3) or CSS source (v4) */
+/* In v4, use @source inline: */
+@source inline("text-red-{50,100,500,600,700} bg-red-{50,100}");</pre>
+
+  <h2>@apply — Use Wisely</h2>
+  <pre>/* ❌ Overusing @apply defeats the purpose of Tailwind */
+.btn { @apply px-4 py-2 rounded-lg font-semibold; }
+
+/* ✅ Better: Extract components in React/Vue */
+function Button({ children }) {
+  return &lt;button className="px-4 py-2 rounded-lg font-semibold"&gt;{children}&lt;/button&gt;
+}
+
+/* ✅ @apply is fine for base HTML elements */
+@layer base {
+  a { @apply text-blue-600 hover:underline; }
+  h1, h2, h3 { @apply font-bold text-gray-900; }
+}</pre>
+</div>
+
+<!-- SECTION 16 -->
+<div id="s16" class="section">
+  <div class="section-header">
+    <span class="badge badge-advanced">Advanced</span>
+    <h1 style="margin-top:.5rem;">Section 16: Interview Preparation</h1>
+    <p style="color:var(--muted);">50 questions with detailed answers.</p>
+  </div>
+
+  <h2>Fundamentals (Q1–15)</h2>
+  <div class="interview-q"><strong>Q1. What is Tailwind CSS?</strong><p>A utility-first CSS framework that provides low-level utility classes to build designs directly in HTML without writing custom CSS. Unlike Bootstrap (component-first), Tailwind gives you building blocks, not pre-built components.</p></div>
+  <div class="interview-q"><strong>Q2. What is "utility-first" CSS?</strong><p>Each class does one thing: <code>text-center</code> centers text, <code>p-4</code> adds 16px padding, <code>bg-blue-500</code> sets background color. You compose complex designs by combining multiple utilities.</p></div>
+  <div class="interview-q"><strong>Q3. How does Tailwind handle CSS purging?</strong><p>Tailwind v4 auto-detects used classes by scanning source files at build time, generating only the CSS that's actually used. This can reduce output from ~3.5MB to under 20KB.</p></div>
+  <div class="interview-q"><strong>Q4. What is the difference between Tailwind CSS v3 and v4?</strong><p>v4 introduces CSS-first configuration (no tailwind.config.js needed), uses <code>@import "tailwindcss"</code> instead of directives, native container queries, better performance, and <code>@theme</code> block for custom tokens.</p></div>
+  <div class="interview-q"><strong>Q5. What are responsive breakpoints in Tailwind?</strong><p>sm (640px), md (768px), lg (1024px), xl (1280px), 2xl (1536px). They follow mobile-first approach — <code>md:text-xl</code> means "text-xl from 768px and above."</p></div>
+  <div class="interview-q"><strong>Q6. What is the "group" modifier?</strong><p>Add <code>group</code> to a parent, then use <code>group-hover:</code> on descendants. Allows styling children when parent state changes — like revealing a button when a card is hovered.</p></div>
+  <div class="interview-q"><strong>Q7. What is the "peer" modifier?</strong><p>Add <code>peer</code> to a sibling, use <code>peer-focus:</code> on an adjacent sibling. Used for floating labels — label moves up when the peer input is focused.</p></div>
+  <div class="interview-q"><strong>Q8. Tailwind vs Bootstrap — when would you choose each?</strong><p>Choose Tailwind for custom designs, modern projects, React/Vue apps. Choose Bootstrap for rapid prototyping, pre-built components needed, or when team has Bootstrap experience. Tailwind gives more design freedom; Bootstrap is faster for standard UI.</p></div>
+  <div class="interview-q"><strong>Q9. How do you add custom colors in Tailwind v4?</strong><p>In your CSS file: <code>@theme { --color-brand-500: #3B82F6; }</code> then use as <code>bg-brand-500</code>, <code>text-brand-500</code>.</p></div>
+  <div class="interview-q"><strong>Q10. What is arbitrary value syntax?</strong><p>Square bracket notation for one-off CSS values: <code>bg-[#1DA1F2]</code>, <code>w-[380px]</code>, <code>grid-cols-[1fr_2fr]</code>. Avoids adding one-time values to theme.</p></div>
+  <div class="interview-q"><strong>Q11. What does @apply do and when should you avoid it?</strong><p><code>@apply</code> applies utility classes in CSS files. Avoid it to prevent defeating Tailwind's purpose — you end up with the naming problem again. Prefer component extraction in React/Vue instead.</p></div>
+  <div class="interview-q"><strong>Q12. How does dark mode work in Tailwind?</strong><p>Use <code>dark:</code> modifier. By default uses <code>prefers-color-scheme</code> media query. For class-based dark mode (user toggle), configure with <code>@custom-variant dark</code> in v4 or <code>darkMode: 'class'</code> in v3 config.</p></div>
+  <div class="interview-q"><strong>Q13. What is the JIT engine?</strong><p>Just-In-Time compilation (default in v3, only mode in v4) generates CSS on-demand as you write classes. Enables arbitrary values, better dev experience, and smaller dev builds.</p></div>
+  <div class="interview-q"><strong>Q14. What are container queries?</strong><p>Style elements based on their parent container's width, not the viewport. Add <code>@container</code> to parent, then use <code>@sm:grid-cols-2</code> on children. Enables truly reusable, context-aware components.</p></div>
+  <div class="interview-q"><strong>Q15. Why shouldn't you build class names with string concatenation?</strong><p>Tailwind's scanner looks for full class name strings. <code>text-${color}-500</code> is never seen as <code>text-red-500</code> or <code>text-blue-500</code> — those classes won't be generated. Always use complete class names.</p></div>
+
+  <h2>Intermediate (Q16–30)</h2>
+  <div class="interview-q"><strong>Q16. Flexbox vs Grid in Tailwind — when to use which?</strong><p>Flex for 1D (row or column). Grid for 2D (both simultaneously). Nav = flex. Dashboard layout = grid. Card grid = grid. Button group = flex.</p></div>
+  <div class="interview-q"><strong>Q17. How do you center an element with Tailwind?</strong><p>Horizontally: <code>mx-auto</code> with fixed width. Vertically+horizontally in flex parent: <code>flex items-center justify-center</code>. Fixed overlay center: <code>fixed inset-0 flex items-center justify-center</code>.</p></div>
+  <div class="interview-q"><strong>Q18. What is aspect-ratio in Tailwind?</strong><p><code>aspect-video</code> (16:9), <code>aspect-square</code> (1:1), <code>aspect-[4/3]</code> (arbitrary). Used for responsive images and video embeds that maintain their ratio.</p></div>
+  <div class="interview-q"><strong>Q19. What does space-x and space-y do?</strong><p>Adds margin between direct children. <code>space-x-4</code> adds 16px left margin to all children except the first. More semantic than adding gap on flex. Note: gap-4 on flex is generally preferred.</p></div>
+  <div class="interview-q"><strong>Q20. What is divide utility?</strong><p>Adds borders between child elements. <code>divide-y divide-gray-200</code> adds horizontal borders between children — perfect for lists and table rows without adding borders to individual items.</p></div>
+  <div class="interview-q"><strong>Q21. How do you create a responsive sidebar layout?</strong><p>Mobile: <code>flex-col</code> (stacked). Desktop: <code>lg:flex-row</code>. Sidebar: <code>w-full lg:w-64 lg:flex-none</code>. Main: <code>flex-1</code>. Or use grid: <code>grid-cols-1 lg:grid-cols-[250px_1fr]</code>.</p></div>
+  <div class="interview-q"><strong>Q22. What is the ring utility?</strong><p>Creates box-shadow outlines. <code>ring-2 ring-blue-500</code> adds a 2px blue ring. <code>focus:ring-2</code> for focus indicators. Better than border for focus styles as it doesn't affect layout.</p></div>
+  <div class="interview-q"><strong>Q23. How does backdrop-blur work?</strong><p><code>backdrop-blur-md</code> blurs content behind an element. Used for glassmorphism effects: <code>bg-white/10 backdrop-blur-md</code> (semi-transparent + blur). Requires a parent with a background.</p></div>
+  <div class="interview-q"><strong>Q24. What is the difference between hidden and invisible?</strong><p><code>hidden</code> = <code>display: none</code> — element is removed from layout. <code>invisible</code> = <code>visibility: hidden</code> — element is invisible but still takes up space.</p></div>
+  <div class="interview-q"><strong>Q25. How do you handle overflow in Tailwind?</strong><p><code>overflow-hidden</code> (clip content), <code>overflow-auto</code> (scroll when needed), <code>overflow-x-auto</code> (horizontal scroll), <code>overflow-y-scroll</code> (always show vertical scrollbar).</p></div>
+  <div class="interview-q"><strong>Q26. What is the object-fit utility?</strong><p><code>object-cover</code> fills container keeping aspect ratio (may crop). <code>object-contain</code> fits within container (no crop, may have letterbox). Essential for <code>&lt;img&gt;</code> in fixed-size containers.</p></div>
+  <div class="interview-q"><strong>Q27. How do you implement a gradient in Tailwind?</strong><p><code>bg-gradient-to-r from-blue-500 to-purple-600</code>. Direction: to-r, to-br, to-b, etc. Can add via: <code>via-indigo-500</code> for three-stop gradient.</p></div>
+  <div class="interview-q"><strong>Q28. What is cursor-pointer and when to use it?</strong><p>Changes mouse cursor to a hand pointer. Add to any clickable non-button element (cards, custom select items, links styled as divs). Browsers only auto-apply pointer to actual <code>&lt;a&gt;</code> and <code>&lt;button&gt;</code>.</p></div>
+  <div class="interview-q"><strong>Q29. What does select-none do?</strong><p>Prevents text selection: <code>user-select: none</code>. Use on buttons, labels, and UI elements where accidental text selection degrades UX.</p></div>
+  <div class="interview-q"><strong>Q30. What is the line-clamp utility?</strong><p><code>line-clamp-3</code> truncates text to 3 lines with an ellipsis. Replaces complex CSS with <code>-webkit-line-clamp</code>. Great for card descriptions and previews.</p></div>
+
+  <h2>Advanced (Q31–50)</h2>
+  <div class="interview-q"><strong>Q31. How do you create custom animations in Tailwind v4?</strong><p>Define keyframes and animation utilities in your CSS: <code>@keyframes slideUp { from { transform: translateY(20px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }</code> then <code>@utility animate-slide-up { animation: slideUp 0.3s ease-out }</code>.</p></div>
+  <div class="interview-q"><strong>Q32. How do you use CSS variables with Tailwind?</strong><p>In v4, all theme values are CSS variables. Access with <code>var(--color-blue-500)</code> in CSS. In HTML use arbitrary values: <code>bg-[var(--my-color)]</code>.</p></div>
+  <div class="interview-q"><strong>Q33. How do you style third-party components with Tailwind?</strong><p>Wrap in a container with Tailwind classes, override using arbitrary CSS properties with <code>[&_.child-class]:styles</code>, or use <code>@apply</code> in a stylesheet targeting the component's classes.</p></div>
+  <div class="interview-q"><strong>Q34. What is the difference between max-w-screen-xl and container?</strong><p><code>max-w-screen-xl</code> = fixed 1280px max width. <code>container</code> = responsive max-width that matches breakpoints (640px → 768px → 1024px → 1280px). Pair container with <code>mx-auto px-4</code> for centered layout.</p></div>
+  <div class="interview-q"><strong>Q35. How do you print styles in Tailwind?</strong><p>Use <code>print:</code> modifier: <code>print:hidden</code> hides on print, <code>print:text-black</code> forces black text. Useful for hiding navs/sidebars and ensuring readable print layouts.</p></div>
+  <div class="interview-q"><strong>Q36. What are has: and not: modifiers?</strong><p>CSS :has() selector: <code>has-[img]:pt-0</code> — styles element if it contains an image. <code>not-[.active]:opacity-50</code> — styles element if it doesn't have .active class. Powerful for JavaScript-free conditional styling.</p></div>
+  <div class="interview-q"><strong>Q37. How do you handle RTL (right-to-left) in Tailwind?</strong><p>Use <code>rtl:</code> modifier for RTL-specific overrides. Add <code>dir="rtl"</code> to <code>&lt;html&gt;</code>. Use logical properties (ms-/me- for margin-start/end) that automatically flip in RTL.</p></div>
+  <div class="interview-q"><strong>Q38. What is the difference between p-4 and px-4 py-4?</strong><p>They're equivalent — both add 16px on all sides. But <code>px-4 py-4</code> allows independent overrides: you can then add <code>pt-6</code> to increase top padding without affecting others. <code>p-4</code> sets all four in one shot.</p></div>
+  <div class="interview-q"><strong>Q39. How do you build an accessible dropdown with Tailwind?</strong><p>Use <code>group</code> on the trigger, <code>group-hover:block hidden</code> on the menu. Add ARIA attributes (aria-haspopup, aria-expanded) and keyboard handling in JS. CSS-only group hover isn't keyboard accessible alone.</p></div>
+  <div class="interview-q"><strong>Q40. What are Tailwind plugins?</strong><p>In v4, plugins are CSS <code>@utility</code> and <code>@variant</code> rules. Official plugins: @tailwindcss/forms (better default form styles), @tailwindcss/typography (prose class for rich text), @tailwindcss/aspect-ratio.</p></div>
+  <div class="interview-q"><strong>Q41. How do you implement skeleton loading with Tailwind?</strong><p>Use <code>animate-pulse</code> on a container with gray placeholder divs mimicking content shape. <code>&lt;div class="animate-pulse"&gt;&lt;div class="h-4 bg-gray-200 rounded w-3/4 mb-2"&gt;&lt;/div&gt;&lt;/div&gt;</code>.</p></div>
+  <div class="interview-q"><strong>Q42. How does Tailwind handle vendor prefixes?</strong><p>Tailwind automatically adds necessary vendor prefixes in its PostCSS pipeline. You write <code>backdrop-blur-md</code> and it generates <code>-webkit-backdrop-filter</code> and <code>backdrop-filter</code>.</p></div>
+  <div class="interview-q"><strong>Q43. What is the difference between outline and ring?</strong><p><code>outline</code> follows element shape. <code>ring</code> is a <code>box-shadow</code> that creates a focus indicator without affecting layout. Ring is more customizable (color, width, offset) and more commonly used for focus states.</p></div>
+  <div class="interview-q"><strong>Q44. Scenario: Your Tailwind classes aren't applying in production. Why?</strong><p>Most likely cause: dynamic class names (string interpolation). The Tailwind scanner never sees the complete class names, so they're purged. Fix: use complete class name strings, or add to safelist.</p></div>
+  <div class="interview-q"><strong>Q45. Scenario: How do you create a "sticky" sidebar that stops before footer?</strong><p>Wrap sidebar and main content in <code>flex</code> container. Sidebar: <code>sticky top-0 self-start h-[100vh] overflow-y-auto</code>. The <code>self-start</code> prevents sidebar from stretching to full height, allowing sticky to work correctly.</p></div>
+  <div class="interview-q"><strong>Q46. How do you animate list items with staggered delays?</strong><p>Use inline style for dynamic delay: <code>style={{ animationDelay: `${index * 100}ms` }}</code> with a Tailwind animation class. In pure HTML, use utility classes like <code>delay-100 delay-200</code> on each item.</p></div>
+  <div class="interview-q"><strong>Q47. What is the prose class?</strong><p>From <code>@tailwindcss/typography</code> plugin. Adds beautiful typographic styles to any HTML content (blog posts, documentation, Markdown output). <code>&lt;article class="prose lg:prose-xl"&gt;</code>.</p></div>
+  <div class="interview-q"><strong>Q48. How do you make a full-page hero section?</strong><p><code>&lt;section class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-600 to-purple-700 text-white"&gt;</code>. Use <code>min-h-screen</code> not <code>h-screen</code> to allow growth when content is tall.</p></div>
+  <div class="interview-q"><strong>Q49. How do you build a CSS-only tooltip with Tailwind?</strong><p>Use <code>group</code> on trigger and <code>group-hover:visible group-hover:opacity-100</code> on tooltip (which is <code>invisible opacity-0</code> by default, <code>absolute</code> positioned). Add <code>transition-opacity</code> for smooth fade.</p></div>
+  <div class="interview-q"><strong>Q50. What's the best way to organize Tailwind classes?</strong><p>Follow a consistent order: Layout (display/position) → Sizing (w/h) → Spacing (p/m) → Typography → Colors → Borders → Effects → Interactions → Responsive. Use Prettier + prettier-plugin-tailwindcss to auto-sort.</p></div>
+</div>
+
+<!-- SECTION 17 -->
+<div id="s17" class="section">
+  <div class="section-header">
+    <span class="badge badge-advanced">Advanced</span>
+    <h1 style="margin-top:.5rem;">Section 17: Projects</h1>
+    <p style="color:var(--muted);">Five complete project guides with full code.</p>
+  </div>
+
+  <div class="proj-card">
+    <div class="proj-header">
+      <div style="font-size:18px;font-weight:700;">Project 1: Responsive Landing Page</div>
+      <div style="font-size:13px;color:#94A3B8;margin-top:4px;">Hero + Features + CTA + Footer</div>
+    </div>
+    <div class="proj-body">
+      <h4>Key Tailwind Concepts</h4>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:1rem;">
+        <span class="tag">min-h-screen</span><span class="tag">grid-cols-1 lg:grid-cols-2</span><span class="tag">max-w-7xl mx-auto</span><span class="tag">bg-gradient-to-r</span><span class="tag">hover:scale-105</span>
+      </div>
+      <pre>&lt;!-- Hero Section --&gt;
+&lt;section class="min-h-screen bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800
+  flex items-center"&gt;
+  &lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8
+    grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"&gt;
+    &lt;div&gt;
+      &lt;span class="inline-block bg-blue-500/20 text-blue-100 text-sm font-semibold
+        px-3 py-1 rounded-full mb-6"&gt;New → v2.0 is here&lt;/span&gt;
+      &lt;h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6"&gt;
+        Build faster.&lt;br/&gt;Ship with confidence.
+      &lt;/h1&gt;
+      &lt;p class="text-lg text-blue-100 leading-relaxed mb-8 max-w-lg"&gt;
+        The modern platform for building, scaling, and monitoring your applications.
+      &lt;/p&gt;
+      &lt;div class="flex flex-col sm:flex-row gap-4"&gt;
+        &lt;button class="bg-white text-blue-700 px-6 py-3 rounded-xl font-bold
+          hover:bg-blue-50 transition-colors"&gt;Start for free&lt;/button&gt;
+        &lt;button class="border border-white/30 text-white px-6 py-3 rounded-xl font-semibold
+          hover:bg-white/10 transition-colors"&gt;Watch demo →&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="hidden lg:block"&gt;
+      &lt;!-- Hero image / illustration --&gt;
+      &lt;div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20"&gt;
+        &lt;div class="bg-gray-900 rounded-xl p-4 font-mono text-sm text-green-400"&gt;
+          $ npm install myapp --save
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- Features Grid --&gt;
+&lt;section class="py-24 bg-white"&gt;
+  &lt;div class="max-w-7xl mx-auto px-4"&gt;
+    &lt;h2 class="text-3xl font-bold text-center text-gray-900 mb-4"&gt;Everything you need&lt;/h2&gt;
+    &lt;p class="text-center text-gray-500 mb-16 max-w-2xl mx-auto"&gt;
+      A complete platform for modern development teams.
+    &lt;/p&gt;
+    &lt;div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"&gt;
+      &lt;div class="p-6 rounded-2xl border border-gray-100 hover:shadow-lg
+        hover:-translate-y-1 transition-all duration-300"&gt;
+        &lt;div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4"&gt;
+          &lt;span class="text-2xl"&gt;⚡&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;h3 class="font-bold text-gray-900 mb-2"&gt;Lightning Fast&lt;/h3&gt;
+        &lt;p class="text-gray-500 text-sm"&gt;Deploy in seconds with global CDN.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;!-- More feature cards... --&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre>
+    </div>
+  </div>
+
+  <div class="proj-card">
+    <div class="proj-header">
+      <div style="font-size:18px;font-weight:700;">Project 2: Admin Dashboard</div>
+      <div style="font-size:13px;color:#94A3B8;margin-top:4px;">Sidebar + Stats + Charts + Table</div>
+    </div>
+    <div class="proj-body">
+      <h4>Key Tailwind Concepts</h4>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:1rem;">
+        <span class="tag">grid-cols-[240px_1fr]</span><span class="tag">sticky top-0</span><span class="tag">col-span-3</span><span class="tag">dark:bg-gray-900</span><span class="tag">overflow-y-auto</span>
+      </div>
+      <pre>&lt;div class="min-h-screen bg-gray-50 dark:bg-gray-950"&gt;
+  &lt;!-- Layout: sidebar + main --&gt;
+  &lt;div class="flex"&gt;
+
+    &lt;!-- Sidebar --&gt;
+    &lt;aside class="fixed inset-y-0 left-0 w-64 bg-gray-900 text-white
+      flex flex-col z-30"&gt;
+      &lt;div class="p-6 border-b border-gray-700"&gt;
+        &lt;span class="font-bold text-xl"&gt;AdminPro&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;nav class="flex-1 p-4 space-y-1"&gt;
+        &lt;a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-blue-600
+          text-white text-sm font-medium"&gt;
+          📊 Dashboard
+        &lt;/a&gt;
+        &lt;a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300
+          hover:bg-gray-800 text-sm transition-colors"&gt;
+          👥 Users
+        &lt;/a&gt;
+        &lt;a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300
+          hover:bg-gray-800 text-sm transition-colors"&gt;
+          🛒 Orders
+        &lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/aside&gt;
+
+    &lt;!-- Main content --&gt;
+    &lt;main class="ml-64 flex-1 p-8"&gt;
+      &lt;!-- Stats Grid --&gt;
+      &lt;div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8"&gt;
+        &lt;div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100"&gt;
+          &lt;p class="text-sm text-gray-500 mb-1"&gt;Total Revenue&lt;/p&gt;
+          &lt;p class="text-3xl font-bold text-gray-900"&gt;$48,295&lt;/p&gt;
+          &lt;p class="text-sm text-green-600 font-medium mt-1"&gt;↑ 12.5%&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;!-- more stat cards --&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Data Table --&gt;
+      &lt;div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden"&gt;
+        &lt;div class="p-6 border-b border-gray-100 flex justify-between items-center"&gt;
+          &lt;h2 class="font-bold text-gray-900"&gt;Recent Orders&lt;/h2&gt;
+          &lt;button class="text-sm text-blue-600 hover:text-blue-700"&gt;View all&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;table class="w-full text-sm"&gt;
+          &lt;!-- thead + tbody --&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+  </div>
+
+  <div class="proj-card">
+    <div class="proj-header">
+      <div style="font-size:18px;font-weight:700;">Project 3: E-commerce Product Page</div>
+      <div style="font-size:13px;color:#94A3B8;margin-top:4px;">Product gallery + Options + Cart + Reviews</div>
+    </div>
+    <div class="proj-body">
+      <pre>&lt;div class="max-w-6xl mx-auto px-4 py-12"&gt;
+  &lt;div class="grid grid-cols-1 lg:grid-cols-2 gap-12"&gt;
+
+    &lt;!-- Image Gallery --&gt;
+    &lt;div&gt;
+      &lt;div class="aspect-square bg-gray-100 rounded-2xl overflow-hidden mb-4"&gt;
+        &lt;img class="w-full h-full object-cover hover:scale-105 transition-transform
+          duration-500" src="product.jpg" /&gt;
+      &lt;/div&gt;
+      &lt;div class="grid grid-cols-4 gap-3"&gt;
+        &lt;div class="aspect-square bg-gray-100 rounded-xl overflow-hidden cursor-pointer
+          ring-2 ring-blue-500"&gt;
+          &lt;img class="w-full h-full object-cover" src="thumb1.jpg" /&gt;
+        &lt;/div&gt;
+        &lt;!-- more thumbnails --&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Product Info --&gt;
+    &lt;div&gt;
+      &lt;div class="flex items-center gap-2 mb-2"&gt;
+        &lt;span class="text-yellow-400"&gt;★★★★★&lt;/span&gt;
+        &lt;span class="text-sm text-gray-500"&gt;4.8 (324 reviews)&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;h1 class="text-3xl font-black text-gray-900 mb-2"&gt;
+        Premium Wireless Headphones
+      &lt;/h1&gt;
+      &lt;div class="flex items-baseline gap-3 mb-6"&gt;
+        &lt;span class="text-3xl font-bold text-gray-900"&gt;$299&lt;/span&gt;
+        &lt;span class="text-lg text-gray-400 line-through"&gt;$399&lt;/span&gt;
+        &lt;span class="bg-red-100 text-red-600 text-sm font-semibold px-2 py-0.5
+          rounded"&gt;25% OFF&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Color Selection --&gt;
+      &lt;div class="mb-6"&gt;
+        &lt;p class="font-semibold text-gray-700 mb-3"&gt;Color: Midnight Black&lt;/p&gt;
+        &lt;div class="flex gap-3"&gt;
+          &lt;button class="w-8 h-8 rounded-full bg-gray-900 ring-2 ring-gray-900
+            ring-offset-2"&gt;&lt;/button&gt;
+          &lt;button class="w-8 h-8 rounded-full bg-white border-2 border-gray-300"&gt;&lt;/button&gt;
+          &lt;button class="w-8 h-8 rounded-full bg-blue-600"&gt;&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;button class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg
+        hover:bg-blue-700 active:scale-[0.99] transition-all mb-3"&gt;
+        Add to Cart
+      &lt;/button&gt;
+      &lt;button class="w-full border border-gray-300 text-gray-700 py-4 rounded-xl
+        font-bold hover:bg-gray-50 transition-colors"&gt;
+        Add to Wishlist ♡
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 18 -->
+<div id="s18" class="section">
+  <div class="section-header">
+    <span class="badge badge-advanced">Advanced</span>
+    <h1 style="margin-top:.5rem;">Section 18: Cheat Sheet</h1>
+    <p style="color:var(--muted);">Quick reference for all essential Tailwind classes.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Spacing Scale</h3>
+      <div class="cheat-row"><span class="cheat-class">p-1 / m-1</span><span class="cheat-desc">4px</span></div>
+      <div class="cheat-row"><span class="cheat-class">p-2 / m-2</span><span class="cheat-desc">8px</span></div>
+      <div class="cheat-row"><span class="cheat-class">p-3 / m-3</span><span class="cheat-desc">12px</span></div>
+      <div class="cheat-row"><span class="cheat-class">p-4 / m-4</span><span class="cheat-desc">16px</span></div>
+      <div class="cheat-row"><span class="cheat-class">p-6 / m-6</span><span class="cheat-desc">24px</span></div>
+      <div class="cheat-row"><span class="cheat-class">p-8 / m-8</span><span class="cheat-desc">32px</span></div>
+      <div class="cheat-row"><span class="cheat-class">p-12 / m-12</span><span class="cheat-desc">48px</span></div>
+      <div class="cheat-row"><span class="cheat-class">p-16 / m-16</span><span class="cheat-desc">64px</span></div>
+      <div class="cheat-row"><span class="cheat-class">px-4 py-2</span><span class="cheat-desc">Horizontal / Vertical</span></div>
+      <div class="cheat-row"><span class="cheat-class">mx-auto</span><span class="cheat-desc">Center horizontally</span></div>
+    </div>
+    <div class="card">
+      <h3>Typography</h3>
+      <div class="cheat-row"><span class="cheat-class">text-xs</span><span class="cheat-desc">12px</span></div>
+      <div class="cheat-row"><span class="cheat-class">text-sm</span><span class="cheat-desc">14px</span></div>
+      <div class="cheat-row"><span class="cheat-class">text-base</span><span class="cheat-desc">16px</span></div>
+      <div class="cheat-row"><span class="cheat-class">text-lg</span><span class="cheat-desc">18px</span></div>
+      <div class="cheat-row"><span class="cheat-class">text-xl</span><span class="cheat-desc">20px</span></div>
+      <div class="cheat-row"><span class="cheat-class">text-2xl → 9xl</span><span class="cheat-desc">24px → 128px</span></div>
+      <div class="cheat-row"><span class="cheat-class">font-normal</span><span class="cheat-desc">weight: 400</span></div>
+      <div class="cheat-row"><span class="cheat-class">font-semibold</span><span class="cheat-desc">weight: 600</span></div>
+      <div class="cheat-row"><span class="cheat-class">font-bold</span><span class="cheat-desc">weight: 700</span></div>
+      <div class="cheat-row"><span class="cheat-class">font-black</span><span class="cheat-desc">weight: 900</span></div>
+    </div>
+    <div class="card">
+      <h3>Flexbox</h3>
+      <div class="cheat-row"><span class="cheat-class">flex</span><span class="cheat-desc">display: flex</span></div>
+      <div class="cheat-row"><span class="cheat-class">flex-row / flex-col</span><span class="cheat-desc">Direction</span></div>
+      <div class="cheat-row"><span class="cheat-class">flex-wrap</span><span class="cheat-desc">Allow wrapping</span></div>
+      <div class="cheat-row"><span class="cheat-class">flex-1</span><span class="cheat-desc">Grow to fill</span></div>
+      <div class="cheat-row"><span class="cheat-class">justify-start/center/end</span><span class="cheat-desc">Main axis</span></div>
+      <div class="cheat-row"><span class="cheat-class">justify-between</span><span class="cheat-desc">Space between</span></div>
+      <div class="cheat-row"><span class="cheat-class">items-start/center/end</span><span class="cheat-desc">Cross axis</span></div>
+      <div class="cheat-row"><span class="cheat-class">items-stretch</span><span class="cheat-desc">Fill cross axis</span></div>
+      <div class="cheat-row"><span class="cheat-class">gap-4</span><span class="cheat-desc">16px between children</span></div>
+      <div class="cheat-row"><span class="cheat-class">gap-x-4 / gap-y-4</span><span class="cheat-desc">Directional gap</span></div>
+    </div>
+    <div class="card">
+      <h3>Grid</h3>
+      <div class="cheat-row"><span class="cheat-class">grid</span><span class="cheat-desc">display: grid</span></div>
+      <div class="cheat-row"><span class="cheat-class">grid-cols-2</span><span class="cheat-desc">2 equal columns</span></div>
+      <div class="cheat-row"><span class="cheat-class">grid-cols-12</span><span class="cheat-desc">12-col system</span></div>
+      <div class="cheat-row"><span class="cheat-class">col-span-2</span><span class="cheat-desc">Span 2 columns</span></div>
+      <div class="cheat-row"><span class="cheat-class">col-span-full</span><span class="cheat-desc">Full row width</span></div>
+      <div class="cheat-row"><span class="cheat-class">row-span-2</span><span class="cheat-desc">Span 2 rows</span></div>
+      <div class="cheat-row"><span class="cheat-class">grid-cols-[1fr_2fr]</span><span class="cheat-desc">Arbitrary columns</span></div>
+      <div class="cheat-row"><span class="cheat-class">auto-cols-fr</span><span class="cheat-desc">Auto column size</span></div>
+    </div>
+    <div class="card">
+      <h3>Responsive Breakpoints</h3>
+      <div class="cheat-row"><span class="cheat-class">(none)</span><span class="cheat-desc">Mobile (all sizes)</span></div>
+      <div class="cheat-row"><span class="cheat-class">sm:</span><span class="cheat-desc">≥ 640px</span></div>
+      <div class="cheat-row"><span class="cheat-class">md:</span><span class="cheat-desc">≥ 768px</span></div>
+      <div class="cheat-row"><span class="cheat-class">lg:</span><span class="cheat-desc">≥ 1024px</span></div>
+      <div class="cheat-row"><span class="cheat-class">xl:</span><span class="cheat-desc">≥ 1280px</span></div>
+      <div class="cheat-row"><span class="cheat-class">2xl:</span><span class="cheat-desc">≥ 1536px</span></div>
+      <div class="cheat-row"><span class="cheat-class">Example:</span><span class="cheat-desc">hidden md:block</span></div>
+    </div>
+    <div class="card">
+      <h3>State Modifiers</h3>
+      <div class="cheat-row"><span class="cheat-class">hover:</span><span class="cheat-desc">Mouse over</span></div>
+      <div class="cheat-row"><span class="cheat-class">focus:</span><span class="cheat-desc">Focused element</span></div>
+      <div class="cheat-row"><span class="cheat-class">active:</span><span class="cheat-desc">Being clicked</span></div>
+      <div class="cheat-row"><span class="cheat-class">disabled:</span><span class="cheat-desc">Disabled form</span></div>
+      <div class="cheat-row"><span class="cheat-class">checked:</span><span class="cheat-desc">Checked input</span></div>
+      <div class="cheat-row"><span class="cheat-class">group-hover:</span><span class="cheat-desc">Parent hovered</span></div>
+      <div class="cheat-row"><span class="cheat-class">peer-focus:</span><span class="cheat-desc">Sibling focused</span></div>
+      <div class="cheat-row"><span class="cheat-class">dark:</span><span class="cheat-desc">Dark mode</span></div>
+      <div class="cheat-row"><span class="cheat-class">print:</span><span class="cheat-desc">Print media</span></div>
+    </div>
+    <div class="card">
+      <h3>Positioning</h3>
+      <div class="cheat-row"><span class="cheat-class">static</span><span class="cheat-desc">Normal flow (default)</span></div>
+      <div class="cheat-row"><span class="cheat-class">relative</span><span class="cheat-desc">Offset + abs parent</span></div>
+      <div class="cheat-row"><span class="cheat-class">absolute</span><span class="cheat-desc">Out of flow</span></div>
+      <div class="cheat-row"><span class="cheat-class">fixed</span><span class="cheat-desc">Viewport fixed</span></div>
+      <div class="cheat-row"><span class="cheat-class">sticky</span><span class="cheat-desc">Sticks on scroll</span></div>
+      <div class="cheat-row"><span class="cheat-class">inset-0</span><span class="cheat-desc">top/right/bottom/left: 0</span></div>
+      <div class="cheat-row"><span class="cheat-class">z-10 / z-50</span><span class="cheat-desc">Z-index</span></div>
+    </div>
+    <div class="card">
+      <h3>Animations</h3>
+      <div class="cheat-row"><span class="cheat-class">animate-spin</span><span class="cheat-desc">Continuous rotation</span></div>
+      <div class="cheat-row"><span class="cheat-class">animate-pulse</span><span class="cheat-desc">Fade in/out (skeleton)</span></div>
+      <div class="cheat-row"><span class="cheat-class">animate-bounce</span><span class="cheat-desc">Up/down bounce</span></div>
+      <div class="cheat-row"><span class="cheat-class">animate-ping</span><span class="cheat-desc">Pulse expand (badge)</span></div>
+      <div class="cheat-row"><span class="cheat-class">transition</span><span class="cheat-desc">Enable transitions</span></div>
+      <div class="cheat-row"><span class="cheat-class">duration-300</span><span class="cheat-desc">300ms duration</span></div>
+      <div class="cheat-row"><span class="cheat-class">ease-out</span><span class="cheat-desc">Decelerate curve</span></div>
+      <div class="cheat-row"><span class="cheat-class">scale-95</span><span class="cheat-desc">scale(0.95) transform</span></div>
+      <div class="cheat-row"><span class="cheat-class">rotate-180</span><span class="cheat-desc">rotate(180deg)</span></div>
+      <div class="cheat-row"><span class="cheat-class">-translate-y-1</span><span class="cheat-desc">translateY(-4px)</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem;">
+    <h3>Color Reference (most common)</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:.75rem;">
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <div style="background:#3B82F6;height:24px;border-radius:4px;"></div>
+        <span style="font-size:11px;color:var(--muted);">blue-500</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <div style="background:#10B981;height:24px;border-radius:4px;"></div>
+        <span style="font-size:11px;color:var(--muted);">emerald-500</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <div style="background:#EF4444;height:24px;border-radius:4px;"></div>
+        <span style="font-size:11px;color:var(--muted);">red-500</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <div style="background:#F59E0B;height:24px;border-radius:4px;"></div>
+        <span style="font-size:11px;color:var(--muted);">amber-500</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <div style="background:#8B5CF6;height:24px;border-radius:4px;"></div>
+        <span style="font-size:11px;color:var(--muted);">violet-500</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <div style="background:#EC4899;height:24px;border-radius:4px;"></div>
+        <span style="font-size:11px;color:var(--muted);">pink-500</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <div style="background:#06B6D4;height:24px;border-radius:4px;"></div>
+        <span style="font-size:11px;color:var(--muted);">cyan-500</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <div style="background:#6B7280;height:24px;border-radius:4px;"></div>
+        <span style="font-size:11px;color:var(--muted);">gray-500</span>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:.75rem;">Each color has shades: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950</p>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  document.querySelector('.content').scrollTop = 0;
+}
+
+function switchTab(el, id) {
+  const parent = el.closest('.tab-bar').parentElement;
+  parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  parent.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  parent.querySelector('#' + id).classList.add('active');
+}
+</script>
